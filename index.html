@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Coffee Menu</title>
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+  <!-- ส่วนหัวเว็บไซต์ -->
+  <header>
+    <h1>Coffee Menu</h1>
+    <p>เมนูเครื่องดื่มสำหรับร้านกาแฟ</p>
+  </header>
+
+
+  <!-- เมนูหลัก -->
+  <nav aria-label="เมนูหลัก">
+
+    <a href="#menu">
+      เมนูเครื่องดื่ม
+    </a>
+
+    <a href="#order">
+      สั่งเครื่องดื่ม
+    </a>
+
+  </nav>
+
+
+  <main>
+
+    <!-- รายการเมนู -->
+    <section id="menu">
+
+      <h2>เมนูเครื่องดื่ม</h2>
+
+      <div id="menu-list" class="menu-grid">
+
+
+        <!-- เมนูที่ 1 -->
+        <article class="menu-card">
+
+          <h3>Americano</h3>
+
+          <p>
+            <strong>Category:</strong>
+            Coffee
+          </p>
+
+          <p>
+            <strong>ราคา:</strong>
+            60 บาท
+          </p>
+
+          <p>
+            กาแฟดำรสเข้ม หอมกลิ่นกาแฟ เหมาะสำหรับคนที่ชอบกาแฟแบบไม่ใส่นม
+          </p>
+
+        </article>
+
+
+        <!-- เมนูที่ 2 -->
+        <article class="menu-card">
+
+          <h3>Latte</h3>
+
+          <p>
+            <strong>Category:</strong>
+            Coffee
+          </p>
+
+          <p>
+            <strong>ราคา:</strong>
+            70 บาท
+          </p>
+
+          <p>
+            กาแฟผสมนมรสละมุน มีความนุ่มและหอม เหมาะสำหรับผู้ที่ชอบกาแฟรสนุ่ม
+          </p>
+
+        </article>
+
+
+        <!-- เมนูที่ 3 -->
+        <article class="menu-card">
+
+          <h3>Matcha Latte</h3>
+
+          <p>
+            <strong>Category:</strong>
+            Non-Coffee
+          </p>
+
+          <p>
+            <strong>ราคา:</strong>
+            75 บาท
+          </p>
+
+          <p>
+            ชาเขียวมัทฉะผสมนม รสชาติหอมละมุน เหมาะสำหรับคนที่ไม่ดื่มกาแฟ
+          </p>
+
+        </article>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- แบบฟอร์มสั่งเครื่องดื่ม -->
+    <section id="order">
+
+      <h2>สั่งเครื่องดื่ม</h2>
+
+      <form id="order-form">
+
+
+        <!-- ชื่อลูกค้า -->
+        <label for="customer-name">
+          ชื่อลูกค้า
+        </label>
+
+        <input
+          id="customer-name"
+          name="customerName"
+          type="text"
+          placeholder="กรอกชื่อลูกค้า"
+          required
+        >
+
+
+        <!-- เมนูที่ต้องการ -->
+        <label for="menu-item">
+          เมนูที่ต้องการ
+        </label>
+
+        <input
+          id="menu-item"
+          name="menuItem"
+          type="text"
+          placeholder="เช่น Americano"
+          required
+        >
+
+
+        <!-- จำนวน -->
+        <label for="quantity">
+          จำนวน
+        </label>
+
+        <input
+          id="quantity"
+          name="quantity"
+          type="number"
+          min="1"
+          placeholder="จำนวนแก้ว"
+          required
+        >
+
+
+        <!-- ความคิดเห็น -->
+        <label for="comment">
+          หมายเหตุเพิ่มเติม
+        </label>
+
+        <textarea
+          id="comment"
+          name="comment"
+          rows="4"
+          placeholder="เช่น หวานน้อย ไม่ใส่น้ำแข็ง"
+        ></textarea>
+
+
+        <!-- แสดง Error -->
+        <p
+          id="form-error"
+          class="form-error"
+          role="alert"
+        ></p>
+
+
+        <button type="submit">
+          สั่งเครื่องดื่ม
+        </button>
+
+
+      </form>
+
+    </section>
+
+
+  </main>
+
+
+  <script src="./script.js"></script>
+
+</body>
+
+</html>
