@@ -12,18 +12,19 @@
 
 <body>
 
-  <!-- ส่วนหัวเว็บไซต์ -->
   <header>
     <h1>Coffee Menu</h1>
     <p>เมนูเครื่องดื่มสำหรับร้านกาแฟ</p>
   </header>
 
-
-  <!-- เมนูหลัก -->
   <nav aria-label="เมนูหลัก">
 
     <a href="#menu">
       เมนูเครื่องดื่ม
+    </a>
+
+    <a href="#orders">
+      รายการที่สั่ง
     </a>
 
     <a href="#order">
@@ -32,18 +33,14 @@
 
   </nav>
 
-
   <main>
 
-    <!-- รายการเมนู -->
     <section id="menu">
 
       <h2>เมนูเครื่องดื่ม</h2>
 
       <div id="menu-list" class="menu-grid">
 
-
-        <!-- เมนูที่ 1 -->
         <article class="menu-card">
 
           <h3>Americano</h3>
@@ -64,8 +61,6 @@
 
         </article>
 
-
-        <!-- เมนูที่ 2 -->
         <article class="menu-card">
 
           <h3>Latte</h3>
@@ -86,8 +81,6 @@
 
         </article>
 
-
-        <!-- เมนูที่ 3 -->
         <article class="menu-card">
 
           <h3>Matcha Latte</h3>
@@ -108,21 +101,26 @@
 
         </article>
 
+      </div>
+
+    </section>
+
+    <section id="orders">
+
+      <h2>รายการที่สั่ง</h2>
+
+      <div id="order-list" class="menu-grid">
 
       </div>
 
     </section>
 
-
-    <!-- แบบฟอร์มสั่งเครื่องดื่ม -->
     <section id="order">
 
       <h2>สั่งเครื่องดื่ม</h2>
 
       <form id="order-form">
 
-
-        <!-- ชื่อลูกค้า -->
         <label for="customer-name">
           ชื่อลูกค้า
         </label>
@@ -135,8 +133,6 @@
           required
         >
 
-
-        <!-- เมนูที่ต้องการ -->
         <label for="menu-item">
           เมนูที่ต้องการ
         </label>
@@ -149,8 +145,6 @@
           required
         >
 
-
-        <!-- จำนวน -->
         <label for="quantity">
           จำนวน
         </label>
@@ -164,8 +158,6 @@
           required
         >
 
-
-        <!-- ความคิดเห็น -->
         <label for="comment">
           หมายเหตุเพิ่มเติม
         </label>
@@ -177,27 +169,21 @@
           placeholder="เช่น หวานน้อย ไม่ใส่น้ำแข็ง"
         ></textarea>
 
-
-        <!-- แสดง Error -->
         <p
           id="form-error"
           class="form-error"
           role="alert"
         ></p>
 
-
         <button type="submit">
           สั่งเครื่องดื่ม
         </button>
-
 
       </form>
 
     </section>
 
-
   </main>
-
 
   <script src="./script.js"></script>
 
