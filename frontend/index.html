@@ -98,7 +98,7 @@
         <section id="order" aria-labelledby="order-title">
             <h2 id="order-title">สั่งเครื่องดื่ม</h2>
          
-            <form id="order-form">
+            <form id="order-form" class="order-form">
 
                 <!-- ชื่อผู้สั่ง -->
                 <div class="field">
@@ -192,11 +192,19 @@
                     ></textarea>
                 </div>
 
-                <button type="button">
+                <button type="submit">
                     ยืนยันคำสั่งซื้อ
                 </button>
 
             </form>
+
+            <p id="form-error" role="alert"></p>
+
+            <section aria-labelledby="orders-title">
+                <h3 id="orders-title">รายการคำสั่งซื้อ</h3>
+
+                <ul id="order-list"></ul>
+            </section>
 
 
         </section>
@@ -204,10 +212,11 @@
     </main>
 
     <!-- ส่วนท้ายเว็บไซต์ -->
-    <footer class="site-footer>
+    <footer class="site-footer">
         <p>Campus Coffee Queue</p>
         <p>ระบบสั่งกาแฟและจัดคิวรับเครื่องดื่ม</p>
     </footer>
 
+    <script src="script.js"></script>  
 </body>
 </html>
