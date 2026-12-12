@@ -2,11 +2,13 @@
 <!DOCTYPE html>
 <html lang="th">
 
-<head>
+<head class="site-header">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Campus Coffee Queue</title>
+
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
@@ -18,75 +20,78 @@
     </header>
 
     <!-- เมนูนำทาง -->
-    <nav aria-label="เมนูหลัก">
+    <nav class="site-nav" aria-label="เมนูหลัก">
         <a href="#menu">เมนูเครื่องดื่ม</a>
         <a href="#order">สั่งเครื่องดื่ม</a>
     </nav>
 
     <!-- เนื้อหาหลัก -->
-    <main>
+    <main class="page-content">
 
         <!-- ส่วนแสดงเมนู -->
         <section id="menu" aria-labelledby="menu-title">
             <h2 id="menu-title">เมนูเครื่องดื่ม</h2>
-       
-            <article class="drink-card">
 
-                <h3>Americano</h3>
+            <div class="menu-grid">
+                
+                <article class="drink-card">
 
-                <p>ประเภท: Coffee</p>
+                    <h3>Americano</h3>
 
-                <p>เอสเปรสโซผสมน้ำและน้ำแข็ง
-                    ให้รสชาติกาแฟที่เข้มข้นและสดชื่น
-                </p>
+                    <p>ประเภท: Coffee</p>
 
-                <p>
-                    <strong>ราคา 55 บาท</strong>
-                </p>
+                    <p>เอสเปรสโซผสมน้ำและน้ำแข็ง
+                        ให้รสชาติกาแฟที่เข้มข้นและสดชื่น
+                    </p>
 
-                <a href="#order">เลือกเครื่องดื่มนี้</a>
+                    <p>
+                        <strong>ราคา 55 บาท</strong>
+                    </p>
 
-            </article>
+                    <a href="#order">เลือกเครื่องดื่มนี้</a>
+
+                </article>
 
 
-            <article class="drink-card">
+                <article class="drink-card">
 
-                <h3>Latte</h3>
+                    <h3>Latte</h3>
 
-                <p>ประเภท: Coffee</p>
+                    <p>ประเภท: Coffee</p>
 
-                <p>กาแฟเอสเปรสโซผสมนมสด
+                    <p>กาแฟเอสเปรสโซผสมนมสด
                     ให้รสชาตินุ่มละมุน
-                </p>
+                    </p>
 
-                <p>
-                    <strong>ราคา 65 บาท</strong>
-                </p>
+                    <p>
+                        <strong>ราคา 65 บาท</strong>
+                    </p>
 
-                <a href="#order">เลือกเครื่องดื่มนี้</a>
+                    <a href="#order">เลือกเครื่องดื่มนี้</a>
 
-            </article>
+                </article>
 
 
-            <article class="drink-card">
+                <article class="drink-card">
 
-                <h3>Matcha Latte</h3>
+                    <h3>Matcha Latte</h3>
 
-                <p>ประเภท: Tea</p>
+                    <p>ประเภท: Tea</p>
 
-                <p>ชาเขียวมัทฉะผสมนมสด
+                    <p>ชาเขียวมัทฉะผสมนมสด
                     ให้รสชาติหอมละมุน
-                </p>
+                    </p>
 
-                <p>
-                    <strong>ราคา 70 บาท</strong>
-                </p>
+                    <p>
+                        <strong>ราคา 70 บาท</strong>
+                    </p>
 
-                <a href="#order">เลือกเครื่องดื่มนี้</a>
+                    <a href="#order">เลือกเครื่องดื่มนี้</a>
 
-            </article>
-
-
+                </article>
+        
+            </div>
+       
         </section>
 
         <!-- ส่วนแบบฟอร์มสั่งซื้อ -->
@@ -117,21 +122,10 @@
                     </label>
 
                     <select id="drink" name="drinkId" required>
-
                         <option value="">เลือกเครื่องดื่ม</option>
-
-                        <option value="americano">
-                            Americano - 55 บาท
-                        </option>
-
-                        <option value="latte">
-                            Latte - 65 บาท
-                        </option>
-
-                        <option value="matcha-latte">
-                            Matcha Latte - 70 บาท
-                        </option>
-
+                        <option value="americano">Americano</option>
+                        <option value="latte">Latte</option>
+                        <option value="matcha-latte">Matcha Latte</option>
                     </select>
                 </div>
 
@@ -184,25 +178,25 @@
                     </label>
                 </fieldset>
 
-    <!-- หมายเหตุ -->
-    <div class="field">
-        <label for="note">
-            หมายเหตุเพิ่มเติม
-        </label>
+                <!-- หมายเหตุ -->
+                <div class="field">
+                    <label for="note">
+                        หมายเหตุเพิ่มเติม
+                    </label>
 
-        <textarea
-            id="note"
-            name="note"
-            rows="3"
-            placeholder="เช่น ไม่ใส่น้ำแข็ง"
-        ></textarea>
-    </div>
+                    <textarea
+                        id="note"
+                        name="note"
+                        rows="3"
+                        placeholder="เช่น ไม่ใส่น้ำแข็ง"
+                    ></textarea>
+                </div>
 
-    <button type="button">
-        ยืนยันคำสั่งซื้อ
-    </button>
+                <button type="button">
+                    ยืนยันคำสั่งซื้อ
+                </button>
 
-</form>
+            </form>
 
 
         </section>
@@ -210,7 +204,7 @@
     </main>
 
     <!-- ส่วนท้ายเว็บไซต์ -->
-    <footer>
+    <footer class="site-footer>
         <p>Campus Coffee Queue</p>
         <p>ระบบสั่งกาแฟและจัดคิวรับเครื่องดื่ม</p>
     </footer>

@@ -43,3 +43,28 @@
 
 - Verification:
   ตรวจสอบ DOM Tree ผ่าน Chrome DevTools
+
+
+## RT-003: Choosing CSS Layout and Responsive Design
+
+- Problem:
+  ต้องจัดวางเมนูเครื่องดื่มให้เป็นระเบียบ
+  และรองรับหน้าจอมือถือและคอมพิวเตอร์
+
+- Options:
+  1. ใช้ Flexbox
+  2. ใช้ CSS Grid
+  3. ใช้ HTML Table
+
+- Decision:
+  ใช้ CSS Grid สำหรับ Menu Cards
+  และใช้ Flexbox สำหรับ Header และ Navigation
+
+- Reason:
+  Flexbox เหมาะกับการจัดวางแนวเดียว
+  ส่วน Grid เหมาะกับรายการที่มีหลายแถวและคอลัมน์
+  ใช้ Media Query เพื่อปรับ Layout เมื่อหน้าจอแคบ
+
+- Verification:
+  ทดสอบหน้าจอหลายขนาดผ่าน Chrome DevTools
+  และตรวจ Focus State ด้วย Keyboard

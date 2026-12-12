@@ -50,3 +50,40 @@
 - Tags:
   html, semantic-html, forms, accessibility
 - RAG ready: true
+
+
+## LJ-003: ตกแต่งหน้า Coffee Shop ด้วย CSS
+
+- Week: 3
+- Lab: 03
+- Topic: CSS, Responsive Design and Accessibility
+
+- Problem:
+  หน้าเว็บจาก Lab 02 ยังไม่มีการตกแต่ง
+  และยังไม่ได้ปรับให้เหมาะกับหน้าจอหลายขนาด
+
+- Evidence:
+  สร้าง styles.css และเชื่อมกับ index.html
+  จัด Layout ด้วย Flexbox และ Grid
+  เพิ่ม Responsive Design และ Focus State
+
+- Decision:
+  ใช้โทนสีน้ำตาลและครีม
+  ใช้ Flexbox สำหรับ Header และ Navigation
+  ใช้ CSS Grid สำหรับเมนูเครื่องดื่ม
+  ใช้ Media Query สำหรับหน้าจอขนาดเล็ก
+
+- Verification:
+  ทดสอบหน้าจอ 320, 768, 1024 และ 1280px
+  ตรวจ Focus ด้วย Keyboard
+  ตรวจ CSS ผ่าน Chrome DevTools
+
+- Lesson:
+  CSS ช่วยจัดรูปแบบและลำดับการแสดงผล
+  Responsive Design ช่วยให้หน้าเว็บปรับตามพื้นที่
+  และ Accessibility ช่วยให้ผู้ใช้เข้าถึงเว็บไซต์ได้ดีขึ้น
+
+- Tags:
+  css, flexbox, grid, responsive, accessibility
+
+- RAG ready: true
