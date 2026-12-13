@@ -275,3 +275,45 @@ Limitation:
 ข้อมูลถูกจัดเก็บใน React State
 ยังไม่สามารถบันทึกข้อมูลลง Database
 ยังไม่ได้เชื่อมต่อ Backend API จริง
+
+
+## RT-008: Backend Foundation with Node.js and Express
+
+Problem:
+โปรเจกต์มี Frontend แล้ว
+แต่ยังไม่มี Backend Server
+สำหรับรับ HTTP Request และส่ง Response
+
+Prediction:
+คาดการณ์ว่าการใช้ Node.js และ Express
+จะช่วยให้สร้าง Backend Server
+และเตรียม API สำหรับเชื่อมต่อกับ Frontend ได้
+
+Evidence:
+สร้างโฟลเดอร์ backend
+เริ่มต้น Node.js Project
+ติดตั้ง Express และ dotenv
+สร้าง Express Server
+สร้าง Health Check API ที่ /health
+ทดสอบ API ผ่าน Browser และ PowerShell
+ตรวจสอบ Port 3001
+
+Decision:
+ใช้ Node.js เป็น Backend Runtime
+ใช้ Express สร้าง Server และ API
+แยก Backend ออกจาก Frontend
+ใช้ Environment Variables กำหนด Port
+สร้าง Health Check API สำหรับตรวจสอบ Server
+
+Verification:
+ตรวจสอบการเริ่มต้น Server
+ทดสอบ GET /health
+ตรวจสอบ HTTP 200 Response
+ตรวจสอบ JSON Response
+ตรวจสอบ Port 3001
+
+Limitation:
+ยังไม่ได้เชื่อมต่อ MongoDB
+ยังไม่มี Order API
+ยังไม่ได้เชื่อมต่อ Frontend กับ Backend จริง
+ข้อมูลคำสั่งซื้อยังใช้ Mock Data

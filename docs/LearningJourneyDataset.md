@@ -373,3 +373,65 @@
 
 - RAG ready: true
 
+
+## LJ-009: Backend Foundation with Node.js and Express
+
+- Week: 9
+- Lab: 09
+- Topic: Node.js, Express, Backend Server, Health Check API
+
+- Problem:
+  โปรเจกต์มี Frontend ที่พัฒนาด้วย React
+  แต่ยังไม่มี Backend Server
+  สำหรับรับ HTTP Request และส่ง Response
+
+- Evidence:
+  สร้างโฟลเดอร์ backend แยกจาก frontend
+  เริ่มต้น Node.js Project
+  ติดตั้ง Express และ dotenv
+  ติดตั้ง Nodemon สำหรับ Development
+  กำหนด Environment Variable สำหรับ PORT
+  สร้าง Express Server
+  สร้าง Health Check API ที่ /health
+  ทดสอบ API ผ่าน Browser และ PowerShell
+  ตรวจสอบการเชื่อมต่อ Port 3001
+
+- Decision:
+  ใช้ Node.js เป็น Runtime สำหรับ Backend
+  ใช้ Express สร้าง HTTP Server และ API
+  แยก Backend ออกจาก Frontend
+  ใช้ dotenv จัดการ Environment Variables
+  ใช้ Nodemon ช่วย Restart Server ระหว่างพัฒนา
+  ใช้ Health Check API ตรวจสอบสถานะ Server
+
+- Verification:
+  ตรวจสอบ Node.js และ npm
+  ตรวจสอบการติดตั้ง Dependencies
+  ตรวจสอบการเริ่มต้น Backend Server
+  ทดสอบ GET /health
+  ตรวจสอบ HTTP 200 Response
+  ตรวจสอบ JSON Response
+  ตรวจสอบ Port 3001 ด้วย Test-NetConnection
+
+- Lesson:
+  Node.js ใช้รัน JavaScript ฝั่ง Server
+  Express ช่วยสร้าง HTTP Server และ Routes
+  API ใช้รับ Request และส่ง Response
+  HTTP GET ใช้เรียกข้อมูลจาก Server
+  Health Check ใช้ตรวจสอบสถานะการทำงาน
+  Environment Variables ช่วยแยกค่าการตั้งค่าออกจาก Source Code
+
+- Limitation:
+  ยังไม่ได้เชื่อมต่อ MongoDB
+  ยังไม่มี Order API
+  ยังไม่ได้บันทึกข้อมูลลง Database
+  Frontend ยังใช้ Mock Data
+  ยังไม่ได้ทดสอบการเชื่อมต่อ Frontend กับ Backend จริง
+
+- Tags:
+  nodejs, express, backend, http, api,
+  health-check, environment-variables,
+  nodemon, server
+
+- RAG ready: true
+
