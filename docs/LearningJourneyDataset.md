@@ -253,3 +253,58 @@
   component, props, state, mock-data
 
 - RAG ready: true
+
+
+## LJ-007: React Form and API Service Layer
+
+- Week: 7
+- Lab: 07
+- Topic: Controlled Form, Validation, useEffect, API Service
+
+- Problem:
+  OrderForm เดิมเป็นเพียง UI
+  ยังไม่สามารถจัดการข้อมูลและเชื่อมต่อ API
+  ได้อย่างเป็นระบบ
+
+- Evidence:
+  สร้าง Controlled Form
+  ใช้ useState จัดการข้อมูล
+  เพิ่ม Form Validation
+  สร้าง orderApi.ts
+  สร้าง CRUD Service Functions
+  สร้าง OrderList ด้วย useEffect
+  เพิ่ม Loading, Success, Empty และ Error State
+  เพิ่ม AbortController สำหรับ Cleanup
+
+- Decision:
+  ใช้ Controlled Form เพื่อจัดการ Input
+  ใช้ Service Layer แยก API ออกจาก Component
+  ใช้ requestJson จัดการ HTTP Response
+  ใช้ useEffect โหลดข้อมูล
+  ใช้ AbortController ยกเลิก Request
+
+- Verification:
+  ตรวจสอบ Form และ Validation
+  ตรวจสอบ TypeScript
+  ตรวจสอบ UI State
+  ตรวจสอบ API Contract
+  ทดสอบ API จริงเมื่อ Backend พร้อม
+
+- Lesson:
+  Controlled Form เชื่อม Input กับ State
+  Validation ช่วยตรวจสอบข้อมูลก่อน Submit
+  Service Layer ลดการเขียน Fetch ซ้ำ
+  useEffect ใช้จัดการ Side Effect
+  Cleanup ช่วยยกเลิก Request ที่ไม่จำเป็น
+
+- Limitation:
+  Backend และ Database ยังไม่พร้อม
+  API Integration จริงต้องทดสอบอีกครั้ง
+  เมื่อสร้าง Backend ใน Lab ถัดไป
+
+- Tags:
+  react, controlled-form, validation,
+  useEffect, cleanup, api-service,
+  crud, abort-controller
+
+- RAG ready: true
