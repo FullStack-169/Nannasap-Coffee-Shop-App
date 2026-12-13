@@ -200,3 +200,56 @@
   http, json, api, crud, cors
 
 - RAG ready: true
+
+
+## LJ-006: React and Vite for Campus Coffee Queue
+
+- Week: 6
+- Lab: 06
+- Topic: React, Vite, TypeScript, JSX, Components, Props, State
+
+- Problem:
+  เว็บไซต์เดิมใช้ HTML และ JavaScript
+  ในการจัดการ UI ทำให้เมื่อมีส่วนประกอบ
+  มากขึ้น การดูแลและนำโค้ดกลับมาใช้ซ้ำทำได้ยาก
+
+- Evidence:
+  สร้าง React Project ด้วย Vite
+  สร้าง Component สำหรับร้านกาแฟ
+  สร้าง Drink Type และ Mock Data
+  แสดงเครื่องดื่มจาก Array
+  ทดสอบ Category Filter และ Empty State
+  ตรวจ Responsive Design
+
+- Decision:
+  ใช้ React เพื่อแบ่ง UI เป็น Component
+  ใช้ TypeScript กำหนดโครงสร้าง Drink
+  ใช้ Props ส่งข้อมูลไปยัง DrinkCard
+  ใช้ State เก็บ Category ที่ผู้ใช้เลือก
+  ใช้ map() แสดงรายการเครื่องดื่ม
+  ใช้ Stable Key เพื่อแยกแยะรายการ
+
+- Verification:
+  React App ทำงานผ่าน Vite
+  แสดงเมนูเครื่องดื่มได้
+  Filter ทำงานตามประเภท
+  Empty State แสดงเมื่อไม่มีข้อมูล
+  Responsive Layout ทำงานได้
+
+- Lesson:
+  Component ช่วยแบ่งหน้าที่ของ UI
+  Props ใช้ส่งข้อมูลระหว่าง Component
+  State ใช้เก็บข้อมูลที่เปลี่ยนแปลงได้
+  Derived Data คำนวณจากข้อมูลที่มีอยู่แล้ว
+  Mock Data ช่วยพัฒนา Frontend ก่อน Backend พร้อม
+
+- Limitation:
+  ยังใช้ Mock Data
+  ยังไม่ได้เชื่อมต่อ Backend
+  Order Form ยังไม่ส่งคำสั่งซื้อจริง
+
+- Tags:
+  react, vite, typescript, jsx,
+  component, props, state, mock-data
+
+- RAG ready: true

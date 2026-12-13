@@ -153,3 +153,39 @@ Security:
 Limitation:
 ยังไม่ได้พัฒนา Backend ด้วยตนเอง
 ใช้ Server Scaffold ที่ผู้สอนเตรียมไว้
+
+
+## RT-006: React Component Architecture
+
+Problem:
+เว็บไซต์เดิมมีโครงสร้าง HTML และ JavaScript
+ที่ต้องจัดการ UI ด้วยตนเอง
+
+Prediction:
+คาดการณ์ว่าการแยก Component
+จะช่วยให้แก้ไขและนำ UI กลับมาใช้ซ้ำได้ง่ายขึ้น
+
+Evidence:
+ทดลองสร้าง React Project
+สร้าง DrinkCard และ DrinkMenu
+แสดงข้อมูลจาก Mock Data
+ทดลอง Props และ State
+ทดลอง Category Filter
+
+Decision:
+ใช้ Vite สร้าง React + TypeScript
+แยก Component ตามหน้าที่
+กำหนด Drink Type
+ใช้ Props ส่งข้อมูลเครื่องดื่ม
+ใช้ State จัดการ Category Filter
+
+Verification:
+ตรวจสอบการแสดงผลเมนู
+ตรวจสอบ Filter
+ตรวจสอบ Empty State
+ตรวจสอบ Responsive Layout
+
+Limitation:
+ยังไม่ได้เชื่อมต่อ API
+ข้อมูลยังเป็น Mock Data
+ยังไม่มีระบบจัดการคำสั่งซื้อจริง
