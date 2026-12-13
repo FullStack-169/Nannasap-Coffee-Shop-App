@@ -312,3 +312,227 @@ textarea:focus-visible {
         padding: 1rem;
     }
 }
+
+.form-error {
+    color: #b42318;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* รูปแบบพื้นฐานของ Status Badge */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* สถานะรอดำเนินการ */
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* สถานะกำลังเตรียม */
+.status-preparing {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+/* สถานะเสร็จสิ้น */
+.status-completed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+
+/* Order List */
+
+.order-list {
+    margin-top: 40px;
+}
+
+.order-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.order-list-heading h2 {
+    color: #60351f;
+    margin: 0;
+}
+
+.order-count {
+    background-color: #eadac7;
+    color: #60351f;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.order-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.order-filter label {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.order-filter select {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cbbba9;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.order-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.order-card {
+    background-color: white;
+    border: 1px solid #e0d2c2;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(60, 35, 20, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(60, 35, 20, 0.12);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.order-id {
+    color: #92745e;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.order-card h3 {
+    color: #60351f;
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+}
+
+.order-drink {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.order-details {
+    border-top: 1px solid #eee5dc;
+    padding-top: 10px;
+}
+
+.order-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+.order-details strong {
+    text-align: right;
+    font-weight: 500;
+}
+
+.order-empty {
+    text-align: center;
+    background-color: white;
+    padding: 30px;
+    border: 1px dashed #cbbba9;
+    border-radius: 12px;
+    color: #806b59;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .order-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-filter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-filter select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Order Status Control */
+
+.order-status-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #eee5dc;
+}
+
+.order-status-control label {
+    color: #60351f;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.order-status-control select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbbba9;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #60351f;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.order-status-control select:focus {
+    outline: 2px solid #9b6b4a;
+    outline-offset: 2px;
+}
+
+.delete-order-button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    border: 1px solid #c76b5d;
+    border-radius: 8px;
+    background-color: white;
+    color: #b34235;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.delete-order-button:hover {
+    background-color: #fff0ed;
+}

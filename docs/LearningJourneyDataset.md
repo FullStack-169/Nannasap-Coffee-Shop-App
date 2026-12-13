@@ -308,3 +308,68 @@
   crud, abort-controller
 
 - RAG ready: true
+
+
+## LJ-008: Order Management with Mock Data
+
+- Week: 8
+- Lab: 08
+- Topic: React State Management, Mock Data, CRUD
+
+- Problem:
+  Frontend ไม่สามารถเชื่อมต่อ Backend API ได้
+  เนื่องจากยังไม่มี Backend Service
+  ทำให้ไม่สามารถจัดการข้อมูล Order ผ่าน API ได้
+
+- Evidence:
+  สร้าง mockOrders.ts
+  ใช้ Mock Data จำลองรายการ Order
+  ใช้ useState จัดเก็บ Order ใน App
+  ปรับ OrderForm ให้ส่งข้อมูลผ่าน Callback
+  เพิ่มการสร้าง Order ใหม่
+  แสดงรายการ Order ด้วย OrderList
+  เพิ่ม Status Filter
+  เพิ่มการเปลี่ยนสถานะ Order
+  เพิ่มการลบ Order
+  เพิ่ม Empty State
+
+- Decision:
+  ใช้ Mock Data แทนการเรียก API
+  ใช้ useState จัดการ Order ใน App
+  ใช้ Callback ส่งข้อมูลจาก OrderForm
+  ใช้ map เปลี่ยนสถานะ Order
+  ใช้ filter ลบและกรอง Order
+  ใช้ Validation ตรวจสอบข้อมูลก่อนเพิ่ม Order
+
+- Verification:
+  ตรวจสอบการเพิ่ม Order
+  ตรวจสอบการแสดงรายการ Order
+  ตรวจสอบการเปลี่ยนสถานะ
+  ตรวจสอบการลบ Order
+  ตรวจสอบ Status Filter
+  ตรวจสอบ Form Validation
+  ตรวจสอบ Empty State
+  ทดสอบ CRUD ครบทุกกรณี
+
+- Lesson:
+  useState ใช้จัดการข้อมูลภายใน Component
+  Props ใช้ส่งข้อมูลระหว่าง Component
+  Callback ใช้ส่งข้อมูลกลับไปยัง Parent Component
+  map ใช้ปรับปรุงข้อมูลใน Array
+  filter ใช้กรองและลบข้อมูลใน Array
+  Mock Data ช่วยทดสอบ Frontend
+  โดยไม่ต้องรอ Backend
+
+- Limitation:
+  ข้อมูลยังจัดเก็บอยู่ใน React State
+  ข้อมูลไม่ถูกบันทึกลง Database
+  เมื่อ Refresh หน้าเว็บ ข้อมูลจะกลับเป็นค่าเริ่มต้น
+  ยังไม่ได้เชื่อมต่อ Backend API จริง
+
+- Tags:
+  react, useState, props, callback,
+  mock-data, crud, order-management,
+  validation, status-filter
+
+- RAG ready: true
+
