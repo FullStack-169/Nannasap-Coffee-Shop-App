@@ -112,3 +112,44 @@
   ข้อมูลยังจัดเก็บใน Array ภายใน Browser
   เมื่อ Refresh หน้าเว็บ ข้อมูลจะหายไป
   ยังไม่มี Backend และ Database
+
+
+## RT-005: Asynchronous JavaScript and API CRUD
+
+Problem:
+ต้องการรับส่งข้อมูลระหว่าง Frontend กับ API
+และจัดการข้อมูลที่อยู่นอก Browser
+
+Prediction:
+คาดการณ์ลำดับ Async Trace
+คาดการณ์ HTTP Method และ Status Code
+คาดการณ์ผลลัพธ์ของ CRUD
+
+Evidence:
+ตรวจสอบ Console
+ตรวจสอบ Network Panel
+ตรวจสอบ HTTP Response
+ตรวจสอบ JSON Body
+ตรวจสอบผลลัพธ์จาก PowerShell
+
+Decision:
+ใช้ async/await สำหรับ Promise
+ใช้ requestJson() เป็น Fetch Pipeline
+ใช้ response.ok ตรวจ HTTP Status
+ใช้ try/catch/finally จัดการข้อผิดพลาด
+
+Verification:
+ทดสอบ GET 200
+ทดสอบ POST 201
+ทดสอบ PATCH 200
+ทดสอบ DELETE 204
+ทดสอบ Error 404 และ 422
+
+Security:
+เก็บ NPS API Key ใน .env ฝั่ง Server
+ไม่เปิดเผย API Key ใน Frontend
+ไม่ Commit .env ขึ้น GitHub
+
+Limitation:
+ยังไม่ได้พัฒนา Backend ด้วยตนเอง
+ใช้ Server Scaffold ที่ผู้สอนเตรียมไว้

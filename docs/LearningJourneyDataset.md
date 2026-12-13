@@ -144,3 +144,59 @@
   dom, events, form-validation
 
 - RAG ready: true
+
+
+## LJ-005: Asynchronous JavaScript and JSON CRUD API
+
+- Week: 5
+- Lab: 05
+- Topic: Promise, Async/Await, Fetch API, HTTP and JSON CRUD
+
+- Problem:
+  ระบบใน Lab 04 เก็บข้อมูลไว้ใน Array
+  ซึ่งข้อมูลจะหายเมื่อ Refresh หน้าเว็บ
+  และยังไม่สามารถรับส่งข้อมูลกับ API ได้
+
+- Evidence:
+  ทดลอง Async Trace
+  ศึกษา Promise 3 States
+  ใช้ Fetch API
+  อ่าน HTTP Request และ Response
+  อ่านข้อมูล JSON
+  ทดลอง CRUD ผ่าน API
+  ตรวจสอบ Network Panel
+
+- Decision:
+  ใช้ async/await เพื่อจัดการ Promise
+  ใช้ requestJson() เป็น Fetch Pipeline กลาง
+  ตรวจ response.ok ทุกครั้ง
+  ใช้ try/catch/finally จัดการ Error และ UI State
+  ใช้ textContent แสดงข้อความจาก API
+
+- Verification:
+  ทดสอบ GET Parks
+  ทดสอบ POST Note
+  ทดสอบ PATCH Note
+  ทดสอบ DELETE Note
+  ตรวจ Status Code 200, 201, 204
+  ทดสอบ Error 404 และ 422
+  ตรวจสอบ Network Panel
+
+- Lesson:
+  Fetch เป็น Asynchronous
+  Promise มี Pending, Fulfilled และ Rejected
+  HTTP Error ไม่ได้ทำให้ Fetch Reject โดยอัตโนมัติ
+  JSON เป็นรูปแบบแลกเปลี่ยนข้อมูล
+  CORS เป็น Browser Policy
+  API Key ไม่ควรอยู่ใน Frontend
+
+- Limitation:
+  NPS API เป็น Read-only
+  CRUD ใช้ Local Lab Server
+  ยังไม่ได้สร้าง Backend ร้านกาแฟด้วยตนเอง
+
+- Tags:
+  javascript, promise, async-await, fetch,
+  http, json, api, crud, cors
+
+- RAG ready: true

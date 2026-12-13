@@ -1,0 +1,314 @@
+/* =================================
+1. Global Styles
+================================= */
+
+/* กำหนดให้ทุก Element คำนวณขนาดแบบ border-box */
+* {
+    box-sizing: border-box;
+}
+
+/* สีหลักของเว็บไซต์ */
+:root {
+    --coffee: #5b321e;
+    --cream: #fff8f0;
+    --ink: #1f1b18;
+    --line: #d9c8ba;
+    --white: #ffffff;
+    --muted: #725d4f;
+}
+
+/* รูปแบบพื้นฐานของหน้าเว็บ */
+body {
+    margin: 0;
+
+    color: var(--ink);
+    background: var(--cream);
+
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+/* =================================
+2. Header and Navigation
+================================= */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+
+    background: var(--coffee);
+    color: var(--white);
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 5vw, 1.8rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.site-header p {
+    margin: 0.25rem 0 0;
+}
+
+.site-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 0.75rem 1.5rem;
+    padding: 1rem;
+
+    background: #ead9c8;
+}
+
+.site-nav a {
+    color: var(--coffee);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* =================================
+3. Main Content
+================================= */
+
+.page-content {
+    width: min(100% - 2rem, 960px);
+    margin: 2rem auto;
+}
+
+/* =================================
+4. Menu Grid and Drink Cards
+================================= */
+
+#menu h2 {
+    color: var(--coffee);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+/* Tablet */
+@media (min-width: 40.01rem) {
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Desktop */
+@media (min-width: 64rem) {
+    .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.drink-card {
+    padding: 1rem;
+
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+
+    background: var(--white);
+}
+
+.drink-card h3 {
+    margin-top: 0;
+    color: var(--coffee);
+}
+
+.drink-card p {
+    margin: 0.5rem 0;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--coffee);
+}
+
+.drink-card a {
+    display: inline-block;
+
+    margin-top: 0.75rem;
+
+    color: var(--coffee);
+    font-weight: 600;
+}
+
+/* =================================
+5. Order Form
+================================= */
+
+#order {
+    margin-top: 3rem;
+}
+
+#order h2 {
+    color: var(--coffee);
+}
+
+.order-form {
+    padding: 1.5rem;
+
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+
+    background: var(--white);
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+
+    margin-bottom: 0.4rem;
+
+    font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+    width: 100%;
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    padding: 0.7rem;
+
+    border: 1px solid #b6a597;
+    border-radius: 0.5rem;
+
+    background: var(--white);
+    color: var(--ink);
+}
+
+textarea {
+    resize: vertical;
+}
+
+fieldset {
+    margin: 1rem 0;
+    padding: 1rem;
+
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+}
+
+fieldset label {
+    margin-top: 0.5rem;
+}
+
+fieldset input {
+    width: auto;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+
+    border: 0;
+    border-radius: 0.5rem;
+
+    background: var(--coffee);
+    color: var(--white);
+
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* =================================
+6. Accessibility - Focus State
+================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f0b44d;
+    outline-offset: 3px;
+}
+
+.drink-card a:hover,
+.drink-card a:focus-visible {
+    color: var(--white);
+    background: var(--coffee);
+
+    outline: 3px solid #f0b44d;
+    outline-offset: 2px;
+}
+
+/* =================================
+7. Footer
+================================= */
+
+.site-footer {
+    margin-top: 3rem;
+    padding: 1.5rem;
+
+    background: var(--coffee);
+    color: var(--white);
+
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0.25rem 0;
+}
+
+/* =================================
+8. Responsive Design (Mobile)
+================================= */
+
+@media (max-width: 40rem) {
+
+    /* ปรับ Header ให้เรียงลง */
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    /* ปรับ Navigation */
+    .site-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    /* ปรับระยะห่างของเนื้อหา */
+    .page-content {
+        width: min(100% - 1.5rem, 960px);
+        margin: 1.5rem auto;
+    }
+
+    /* ปรับหัวข้อให้เหมาะกับมือถือ */
+    .site-header h1 {
+        font-size: 1.5rem;
+    }
+
+    #menu h2 {
+        font-size: 1.5rem;
+    }
+
+    /* ปรับ Form */
+    .order-form {
+        padding: 1rem;
+    }
+}
