@@ -431,7 +431,7 @@ Decision:
 เลือกใช้ Smoke Test เพื่อตรวจสอบการทำงานพื้นฐานของ Backend และใช้ Pull Request เป็นขั้นตอนสำหรับตรวจสอบการเปลี่ยนแปลงก่อนรวมโค้ดเข้าสู่ main
 
 Verification:
-ตรวจสอบผลการทำงานของ Smoke Test และตรวจสอบรายละเอียด Pull Request ได้แก่ Summary, Changes, Testing, Commits และ Files changed ก่อน Merge
+ตรวจสอบการทำงานของ Smoke Test ตามกรณีทดสอบที่กำหนด และตรวจสอบรายละเอียด Pull Request ได้แก่ Summary, Changes, Testing, Commits และ Files changed ก่อน Merge
 
 Limitation:
-Smoke Test ครอบคลุมเฉพาะกรณีทดสอบที่กำหนด ไม่สามารถยืนยันได้ว่าระบบไม่มีข้อผิดพลาดทั้งหมด และการศึกษา CI Concept ยังไม่เท่ากับการติดตั้งระบบ CI Pipeline ที่ทำงานอัตโนมัติจริง
+Smoke Test ครอบคลุมเฉพาะกรณีทดสอบที่กำหนด ไม่สามารถยืนยันได้ว่าระบบไม่มีข้อผิดพลาดทั้งหมด และการศึกษา CI Concept ยังไม่ครอบคลุมถึงการติดตั้งระบบ CI Pipeline ที่ทำงานอัตโนมัติจริง
