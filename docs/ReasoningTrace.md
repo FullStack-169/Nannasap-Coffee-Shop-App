@@ -317,3 +317,42 @@ Limitation:
 ยังไม่มี Order API
 ยังไม่ได้เชื่อมต่อ Frontend กับ Backend จริง
 ข้อมูลคำสั่งซื้อยังใช้ Mock Data
+
+
+## RT-010: Backend Order CRUD API
+
+Problem:
+Backend เดิมมีเพียง Health Check API
+ยังไม่มี API สำหรับจัดการคำสั่งซื้อ
+
+Prediction:
+คาดการณ์ว่าการแยก Orders Router
+จะช่วยจัดการ API ของคำสั่งซื้อได้เป็นระบบ
+และสามารถพัฒนาการทำงานของ CRUD ได้ง่ายขึ้น
+
+Evidence:
+สร้าง orders.js
+กำหนด In-memory Data สำหรับคำสั่งซื้อ
+สร้าง GET, POST, PATCH และ DELETE
+เพิ่มการตรวจสอบข้อมูลคำสั่งซื้อ
+เชื่อมต่อ Orders Router กับ server.js
+ทดสอบ GET /api/orders และได้รับข้อมูลสำเร็จ
+
+Decision:
+ใช้ Express Router แยก Order Routes
+ใช้ In-memory Data สำหรับทดสอบเบื้องต้น
+กำหนด Base Path เป็น /api/orders
+ใช้ JSON Middleware เพื่อรับข้อมูล Request
+ใช้ Validation ก่อนสร้างคำสั่งซื้อ
+
+Verification:
+ตรวจสอบ Backend Server
+ตรวจสอบ Health Check API
+ตรวจสอบ GET /api/orders
+พบข้อมูลคำสั่งซื้อเริ่มต้น 2 รายการ
+ยังต้องทดสอบ API สำหรับ GET by ID, POST, PATCH และ DELETE
+
+Limitation:
+ยังไม่มี Database สำหรับจัดเก็บข้อมูลถาวร
+ข้อมูลจะหายเมื่อ Restart Server
+ยังไม่ได้ทดสอบ API ทุก Endpoint

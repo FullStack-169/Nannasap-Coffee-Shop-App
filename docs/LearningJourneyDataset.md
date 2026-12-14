@@ -435,3 +435,60 @@
 
 - RAG ready: true
 
+
+## LJ-010: Backend Order CRUD API
+
+- Week: 10
+- Lab: 10
+- Topic: Express Router, In-memory Data, Order CRUD API
+
+- Problem:
+  Backend เดิมมีเพียง Health Check API
+  ยังไม่สามารถจัดการข้อมูลคำสั่งซื้อได้
+
+- Evidence:
+  สร้าง orders.js
+  สร้าง Express Router
+  กำหนด In-memory Data สำหรับคำสั่งซื้อ 2 รายการ
+  สร้าง GET สำหรับเรียกดูคำสั่งซื้อทั้งหมด
+  สร้าง GET สำหรับเรียกดูคำสั่งซื้อตาม ID
+  สร้าง POST สำหรับเพิ่มคำสั่งซื้อ
+  เพิ่มการตรวจสอบข้อมูลก่อนสร้างคำสั่งซื้อ
+  สร้าง PATCH สำหรับแก้ไขสถานะคำสั่งซื้อ
+  สร้าง DELETE สำหรับลบคำสั่งซื้อ
+  เชื่อมต่อ Router เข้ากับ server.js ผ่าน /api/orders
+  ทดสอบ GET /api/orders สำเร็จ
+
+- Decision:
+  ใช้ Express Router แยกการจัดการคำสั่งซื้อออกจาก Server
+  ใช้ In-memory Data เพื่อทดลอง CRUD ก่อนเลือก Database
+  ใช้ randomUUID สร้างรหัสคำสั่งซื้อ
+  ตรวจสอบข้อมูลก่อนสร้างคำสั่งซื้อ
+  คำนวณ totalPrice จากจำนวนและราคาต่อหน่วย
+
+- Verification:
+  ตรวจสอบการเริ่มต้น Backend Server
+  ตรวจสอบ GET /health
+  ตรวจสอบ GET /api/orders
+  ได้รับข้อมูลคำสั่งซื้อเริ่มต้น 2 รายการ
+  GET by ID, POST, PATCH และ DELETE ยังต้องทดสอบเพิ่มเติม
+
+- Lesson:
+  Express Router ช่วยแยกเส้นทาง API ตามหน้าที่
+  CRUD ใช้จัดการข้อมูลพื้นฐานของระบบ
+  Middleware ใช้จัดการ Request ก่อนเข้าสู่ Route
+  In-memory Data เหมาะสำหรับทดลอง แต่ไม่สามารถเก็บข้อมูลถาวรได้
+  การตรวจสอบข้อมูลช่วยป้องกันข้อมูลที่ไม่ถูกต้อง
+
+- Limitation:
+  ยังไม่ได้เชื่อมต่อ Database จริง
+  ข้อมูล In-memory จะหายเมื่อ Restart Server
+  API บางรายการยังไม่ได้ทดสอบ
+  ยังไม่ได้ทดสอบการเชื่อมต่อกับ Frontend
+
+- Tags:
+  backend, express, express-router,
+  in-memory, seed-data, crud,
+  order-api, validation, rest-api
+
+- RAG ready: true
