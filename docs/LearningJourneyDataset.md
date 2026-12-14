@@ -494,3 +494,64 @@
   order-api, validation, rest-api
 
 - RAG ready: true
+
+
+## LJ-011: Backend Security Review และ Authentication Scope
+
+- Week: 11
+- Lab: 11
+- Topic: Authentication, Authorization, Input Validation และ Security Habit
+
+- Problem:
+  Backend มี API สำหรับจัดการคำสั่งซื้อ
+  แต่ยังไม่มีระบบ Authentication และ Authorization
+  จึงต้องพิจารณาความจำเป็นในการเพิ่มระบบยืนยันตัวตน
+  และตรวจสอบความปลอดภัยของ Backend API
+
+- Evidence:
+  ตรวจสอบโครงสร้าง Backend Order CRUD API
+  ตรวจสอบการ Validate ข้อมูลคำสั่งซื้อ
+  ตรวจสอบการ Validate สถานะคำสั่งซื้อ
+  ตรวจสอบการใช้ Demo Data
+  ตรวจสอบการจัดเก็บ Environment Variables
+  ตรวจสอบการจัดการ Error Response
+  ตรวจสอบการกำหนด CORS ตาม Environment
+
+- Decision:
+  เลือก Scope B โดยยังไม่เพิ่ม Authentication
+  ใช้ Demo Data สำหรับทดสอบระบบ
+  ตรวจสอบ Input Validation ใน POST และ PATCH
+  ตรวจสอบการจัดการ Error ไม่ให้เปิดเผย Stack Trace
+  ตรวจสอบว่าไม่มี Secret ใน Git
+  หลีกเลี่ยงการใช้ข้อมูลส่วนบุคคลจริง
+
+- Verification:
+  ตรวจสอบว่า .env ไม่ถูกติดตามโดย Git
+  ตรวจสอบว่ามี .env.example
+  ตรวจสอบว่าไม่มี Password หรือ Token ใน Log
+  ตรวจสอบ Error Response
+  ตรวจสอบ Input Validation ของ Order API
+  ตรวจสอบการกำหนด CORS ตาม Environment
+  ตรวจสอบว่า Seed Data ไม่มีข้อมูลจริงของผู้ใช้
+
+- Lesson:
+  Authentication ใช้ยืนยันตัวตนของผู้ใช้
+  Authorization ใช้กำหนดสิทธิ์ในการเข้าถึงระบบ
+  Backend ควรตรวจสอบข้อมูลก่อนดำเนินการ
+  Environment Variables ช่วยแยกค่าการตั้งค่าออกจาก Source Code
+  การใช้ Demo Data ช่วยลดความเสี่ยงจากการเปิดเผยข้อมูลจริง
+  การเลือกใช้ Authentication ควรพิจารณาจากความเสี่ยงและขอบเขตของระบบ
+
+- Limitation:
+  ยังไม่มีระบบ Authentication และ Authorization
+  ยังไม่มี Protected Route
+  ยังต้องตรวจสอบการตั้งค่า CORS และ Error Handling
+  ระบบยังใช้ In-memory Data ซึ่งไม่เหมาะสำหรับจัดเก็บข้อมูลถาวร
+
+- Tags:
+  backend, security, authentication,
+  authorization, input-validation,
+  environment-variables, cors,
+  error-handling, privacy
+
+- RAG ready: true

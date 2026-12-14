@@ -364,3 +364,53 @@ Limitation:
 ยังไม่มี Database สำหรับจัดเก็บข้อมูลถาวร
 ข้อมูล In-memory จะหายเมื่อ Restart Server
 ยังไม่ได้ทดสอบการเชื่อมต่อกับ Frontend
+
+
+## RT-011: Backend Security Review และ Authentication Scope
+
+Problem:
+ระบบ Campus Coffee Queue มี Backend Order CRUD API
+แต่ยังไม่มีระบบ Authentication และ Authorization
+จึงต้องพิจารณาความจำเป็นในการยืนยันตัวตน
+รวมถึงตรวจสอบความปลอดภัยของข้อมูลและ API
+
+Prediction:
+คาดการณ์ว่าการเลือกใช้ Scope ที่เหมาะสมกับระยะ MVP
+และการตรวจสอบความปลอดภัยของ Backend
+จะช่วยลดความเสี่ยงจากการรับข้อมูลที่ไม่ถูกต้อง
+และป้องกันการเปิดเผยข้อมูลสำคัญของระบบ
+
+Evidence:
+มี Backend API สำหรับจัดการคำสั่งซื้อผ่าน /api/orders
+มีการตรวจสอบข้อมูลก่อนสร้างคำสั่งซื้อ
+มีการตรวจสอบสถานะก่อนแก้ไขคำสั่งซื้อ
+ใช้ Demo Data สำหรับทดสอบระบบ
+ยังไม่มีระบบ Login และ Token
+ยังไม่มีการกำหนดสิทธิ์การเข้าถึงของผู้ใช้
+
+Decision:
+เลือก Scope B โดยยังไม่เพิ่ม Authentication
+เนื่องจากระบบยังอยู่ในระยะ MVP
+ใช้ Demo Data สำหรับทดสอบการทำงานของระบบ
+ตรวจสอบ Input Validation ใน POST และ PATCH
+ตรวจสอบการจัดการ Error ไม่ให้เปิดเผย Stack Trace
+ตรวจสอบการจัดเก็บ Environment Variables
+ตรวจสอบ CORS ให้เหมาะสมกับ Environment
+หลีกเลี่ยงการใช้ข้อมูลส่วนบุคคลจริงในการทดสอบ
+
+Verification:
+ตรวจสอบว่า .env ไม่ถูกติดตามโดย Git
+ตรวจสอบว่ามี .env.example
+ตรวจสอบว่าไม่มี Password หรือ Token ใน Log
+ตรวจสอบว่า Error Response ไม่เปิดเผย Stack Trace
+ตรวจสอบการ Validate ข้อมูลใน POST /api/orders
+ตรวจสอบการ Validate สถานะใน PATCH /api/orders/:id
+ตรวจสอบการกำหนด CORS ตาม Environment
+ตรวจสอบว่า Seed Data ไม่มีข้อมูลจริงของผู้ใช้
+
+Limitation:
+ยังไม่มีระบบ Authentication และ Authorization
+ยังไม่มี Protected Route สำหรับจำกัดสิทธิ์การเข้าถึง
+ยังต้องตรวจสอบการตั้งค่า Environment Variables
+ยังต้องตรวจสอบการจัดการ Error และ CORS
+ระบบยังไม่เหมาะสำหรับจัดเก็บข้อมูลคำสั่งซื้อจริง
