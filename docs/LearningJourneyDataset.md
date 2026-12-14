@@ -555,3 +555,36 @@
   error-handling, privacy
 
 - RAG ready: true
+
+
+## LJ-012: Automation, Smoke Test, Git Pull Request และ CI Concept
+
+- Week: สัปดาห์ที่ 12
+- Lab: Lab 12
+- Topic: Automation, Smoke Test, Git Branch, Pull Request และ Continuous Integration (CI)
+
+- Problem:
+  การตรวจสอบการทำงานของระบบด้วยตนเองทุกครั้งอาจทำให้เกิดขั้นตอนซ้ำ และยากต่อการตรวจสอบเมื่อมีการแก้ไขโค้ด จึงต้องมีวิธีช่วยตรวจสอบการทำงานเบื้องต้นและจัดการการเปลี่ยนแปลงโค้ดอย่างเป็นระบบ
+
+- Evidence:
+  - ดำเนินการสร้าง Smoke Test เพื่อตรวจสอบการทำงานของ Backend ได้แก่ GET /health, GET /api/orders และการส่งข้อมูล POST ที่ไม่ถูกต้อง
+  - จัดการการเปลี่ยนแปลงโค้ดผ่าน Feature Branch และ Push Branch ขึ้น GitHub
+  - สร้าง Pull Request เพื่อขอรวมการเปลี่ยนแปลงเข้าสู่ main พร้อมระบุรายละเอียด Summary, Changes, Testing และตรวจสอบการเปลี่ยนแปลงก่อน Merge
+
+- Decision:
+  ใช้ Smoke Test สำหรับตรวจสอบการทำงานพื้นฐานของ API และใช้ Git Branch ร่วมกับ Pull Request เพื่อแยกการพัฒนาออกจาก main ทำให้สามารถตรวจสอบการเปลี่ยนแปลงก่อนรวมโค้ดได้
+
+- Verification:
+  - ตรวจสอบผลการทำงานของ Smoke Test ตามรายการที่กำหนด
+  - ตรวจสอบ Pull Request และรายการไฟล์ที่มีการเปลี่ยนแปลงบน GitHub ก่อนดำเนินการ Merge
+
+- Lesson:
+  Smoke Test ช่วยตรวจสอบว่าฟังก์ชันสำคัญของระบบยังทำงานได้ในระดับพื้นฐาน ส่วน Pull Request ช่วยให้การเปลี่ยนแปลงโค้ดผ่านการตรวจสอบก่อนรวมเข้ากับ Branch หลัก และ CI สามารถนำมาใช้ตรวจสอบโค้ดโดยอัตโนมัติเมื่อมีการ Push หรือสร้าง Pull Request
+
+- Limitation:
+  Smoke Test ตรวจสอบเฉพาะการทำงานพื้นฐานตามกรณีที่กำหนด ไม่ได้ครอบคลุมการทดสอบทุกฟังก์ชันของระบบ และ CI Concept ที่ศึกษาไม่ได้หมายความว่าได้ตั้งค่า Pipeline อัตโนมัติบน GitHub Actions แล้ว
+
+- Tags:
+  Automation, Smoke Test, Git, Branch, Pull Request, CI, Backend, API
+
+- RAG ready: true

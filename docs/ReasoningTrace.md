@@ -414,3 +414,24 @@ Limitation:
 ยังต้องตรวจสอบการตั้งค่า Environment Variables
 ยังต้องตรวจสอบการจัดการ Error และ CORS
 ระบบยังไม่เหมาะสำหรับจัดเก็บข้อมูลคำสั่งซื้อจริง
+
+
+## RT-012: Automation, Smoke Test, Git Pull Request และ CI Concept
+
+Problem:
+การตรวจสอบระบบด้วยตนเองทุกครั้งอาจทำให้เกิดขั้นตอนซ้ำ และเมื่อมีการแก้ไขโค้ดอาจไม่ทราบว่าส่วนสำคัญของระบบยังทำงานได้ตามปกติหรือไม่
+
+Prediction:
+หากสร้าง Smoke Test สำหรับตรวจสอบ API ที่สำคัญ และใช้ Git Branch ร่วมกับ Pull Request จะช่วยให้ตรวจสอบการทำงานเบื้องต้นและจัดการการเปลี่ยนแปลงโค้ดได้เป็นระบบมากขึ้น
+
+Evidence:
+สร้าง Smoke Test เพื่อตรวจสอบ GET /health, GET /api/orders และการส่งข้อมูล POST ที่ไม่ถูกต้อง จากนั้นดำเนินการพัฒนาผ่าน Feature Branch และ Push ขึ้น GitHub พร้อมสร้าง Pull Request โดยระบุรายละเอียดการเปลี่ยนแปลงและรายการทดสอบ
+
+Decision:
+เลือกใช้ Smoke Test เพื่อตรวจสอบการทำงานพื้นฐานของ Backend และใช้ Pull Request เป็นขั้นตอนสำหรับตรวจสอบการเปลี่ยนแปลงก่อนรวมโค้ดเข้าสู่ main
+
+Verification:
+ตรวจสอบผลการทำงานของ Smoke Test และตรวจสอบรายละเอียด Pull Request ได้แก่ Summary, Changes, Testing, Commits และ Files changed ก่อน Merge
+
+Limitation:
+Smoke Test ครอบคลุมเฉพาะกรณีทดสอบที่กำหนด ไม่สามารถยืนยันได้ว่าระบบไม่มีข้อผิดพลาดทั้งหมด และการศึกษา CI Concept ยังไม่เท่ากับการติดตั้งระบบ CI Pipeline ที่ทำงานอัตโนมัติจริง
