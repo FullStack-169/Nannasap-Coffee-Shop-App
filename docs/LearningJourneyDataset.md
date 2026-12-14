@@ -457,7 +457,7 @@
   สร้าง PATCH สำหรับแก้ไขสถานะคำสั่งซื้อ
   สร้าง DELETE สำหรับลบคำสั่งซื้อ
   เชื่อมต่อ Router เข้ากับ server.js ผ่าน /api/orders
-  ทดสอบ GET /api/orders สำเร็จ
+  ทดสอบการทำงานของ CRUD API ครบทุก Endpoint สำเร็จ
 
 - Decision:
   ใช้ Express Router แยกการจัดการคำสั่งซื้อออกจาก Server
@@ -467,11 +467,14 @@
   คำนวณ totalPrice จากจำนวนและราคาต่อหน่วย
 
 - Verification:
-  ตรวจสอบการเริ่มต้น Backend Server
-  ตรวจสอบ GET /health
-  ตรวจสอบ GET /api/orders
-  ได้รับข้อมูลคำสั่งซื้อเริ่มต้น 2 รายการ
-  GET by ID, POST, PATCH และ DELETE ยังต้องทดสอบเพิ่มเติม
+  ตรวจสอบการเริ่มต้น Backend Server สำเร็จ
+  ตรวจสอบ GET /health สำเร็จ
+  ทดสอบ GET /api/orders สำเร็จ
+  ทดสอบ GET /api/orders/:id สำเร็จ
+  ทดสอบ POST /api/orders สำเร็จ
+  ทดสอบ PATCH /api/orders/:id สำเร็จ
+  ทดสอบ DELETE /api/orders/:id สำเร็จ
+  ตรวจสอบการเพิ่ม แก้ไข และลบข้อมูลคำสั่งซื้อได้ตามที่กำหนด
 
 - Lesson:
   Express Router ช่วยแยกเส้นทาง API ตามหน้าที่
@@ -483,7 +486,6 @@
 - Limitation:
   ยังไม่ได้เชื่อมต่อ Database จริง
   ข้อมูล In-memory จะหายเมื่อ Restart Server
-  API บางรายการยังไม่ได้ทดสอบ
   ยังไม่ได้ทดสอบการเชื่อมต่อกับ Frontend
 
 - Tags:

@@ -323,7 +323,7 @@ Limitation:
 
 Problem:
 Backend เดิมมีเพียง Health Check API
-ยังไม่มี API สำหรับจัดการคำสั่งซื้อ
+ยังไม่มี API สำหรับจัดการข้อมูลคำสั่งซื้อ
 
 Prediction:
 คาดการณ์ว่าการแยก Orders Router
@@ -332,27 +332,35 @@ Prediction:
 
 Evidence:
 สร้าง orders.js
-กำหนด In-memory Data สำหรับคำสั่งซื้อ
-สร้าง GET, POST, PATCH และ DELETE
+กำหนด In-memory Data สำหรับคำสั่งซื้อ 2 รายการ
+สร้าง GET สำหรับเรียกดูคำสั่งซื้อทั้งหมด
+สร้าง GET สำหรับเรียกดูคำสั่งซื้อตาม ID
+สร้าง POST สำหรับเพิ่มคำสั่งซื้อ
 เพิ่มการตรวจสอบข้อมูลคำสั่งซื้อ
-เชื่อมต่อ Orders Router กับ server.js
-ทดสอบ GET /api/orders และได้รับข้อมูลสำเร็จ
+สร้าง PATCH สำหรับแก้ไขสถานะคำสั่งซื้อ
+สร้าง DELETE สำหรับลบคำสั่งซื้อ
+เชื่อมต่อ Orders Router กับ server.js ผ่าน /api/orders
+ทดสอบ CRUD API ครบทุก Endpoint และได้รับผลลัพธ์ตามที่คาดไว้
 
 Decision:
-ใช้ Express Router แยก Order Routes
-ใช้ In-memory Data สำหรับทดสอบเบื้องต้น
+ใช้ Express Router แยก Order Routes ออกจาก Server
+ใช้ In-memory Data สำหรับทดสอบการจัดการข้อมูลเบื้องต้น
 กำหนด Base Path เป็น /api/orders
 ใช้ JSON Middleware เพื่อรับข้อมูล Request
 ใช้ Validation ก่อนสร้างคำสั่งซื้อ
+คำนวณ totalPrice จากจำนวนและราคาต่อหน่วย
 
 Verification:
-ตรวจสอบ Backend Server
-ตรวจสอบ Health Check API
-ตรวจสอบ GET /api/orders
-พบข้อมูลคำสั่งซื้อเริ่มต้น 2 รายการ
-ยังต้องทดสอบ API สำหรับ GET by ID, POST, PATCH และ DELETE
+ตรวจสอบการเริ่มต้น Backend Server สำเร็จ
+ตรวจสอบ GET /health สำเร็จ
+ตรวจสอบ GET /api/orders สำเร็จ
+ตรวจสอบ GET /api/orders/:id สำเร็จ
+ตรวจสอบ POST /api/orders สำเร็จ
+ตรวจสอบ PATCH /api/orders/:id สำเร็จ
+ตรวจสอบ DELETE /api/orders/:id สำเร็จ
+ยืนยันว่า API สามารถเรียกดู เพิ่ม แก้ไข และลบข้อมูลคำสั่งซื้อได้
 
 Limitation:
 ยังไม่มี Database สำหรับจัดเก็บข้อมูลถาวร
-ข้อมูลจะหายเมื่อ Restart Server
-ยังไม่ได้ทดสอบ API ทุก Endpoint
+ข้อมูล In-memory จะหายเมื่อ Restart Server
+ยังไม่ได้ทดสอบการเชื่อมต่อกับ Frontend
