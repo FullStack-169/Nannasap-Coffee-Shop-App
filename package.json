@@ -1,0 +1,24 @@
+{
+  "name": "nannasap-coffee-shop-app",
+  "version": "1.0.0",
+  "description": "A full-stack web application for ordering drinks\r and managing pickup queues at a campus coffee shop.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FullStack-169/Nannasap-Coffee-Shop-App.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/FullStack-169/Nannasap-Coffee-Shop-App/issues"
+  },
+  "homepage": "https://github.com/FullStack-169/Nannasap-Coffee-Shop-App#readme"
+}
