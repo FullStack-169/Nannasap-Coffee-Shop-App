@@ -588,3 +588,63 @@
   Automation, Smoke Test, Git, Branch, Pull Request, CI, Backend, API
 
 - RAG ready: true
+
+
+## LJ-013: Docker Configuration and Deployment Rehearsal
+
+- Week: 13
+- Lab: 13
+- Topic: Docker, Docker Compose, Deployment Configuration และ Rollback
+
+- Problem:
+  โปรเจกต์มี Frontend และ Backend ที่สามารถทำงานแยกกันได้ แต่ยังไม่มีการจัดเตรียม Configuration สำหรับการ Deploy ผ่าน Container อย่างเป็นระบบ จึงต้องเตรียม Dockerfile และ Docker Compose เพื่อกำหนดวิธี Build และเริ่มต้นแต่ละ Service รวมถึงจัดทำเอกสารสำหรับการติดตั้ง การตรวจสอบระบบ และการย้อนกลับไปใช้เวอร์ชันก่อนหน้า
+
+- Evidence:
+  สร้าง Dockerfile สำหรับ Backend โดยใช้ Node.js และกำหนดขั้นตอนติดตั้ง Dependencies และเริ่มต้น Server
+  สร้าง Dockerfile สำหรับ Frontend โดยกำหนดขั้นตอน Build React Application และเริ่มต้น Vite Preview Server
+  สร้าง .dockerignore เพื่อไม่รวมไฟล์ที่ไม่จำเป็น เช่น node_modules และ .env ใน Build Context
+  สร้าง docker-compose.yml เพื่อกำหนด Services สำหรับ Frontend และ Backend
+  กำหนด Port สำหรับ Frontend Preview เป็น 4173 และ Backend เป็น 3001
+  จัดเตรียม .env.example สำหรับแสดงตัวอย่าง Environment Variables
+  สร้าง DEPLOYMENT.md เพื่ออธิบาย Requirements, Installation, Environment Variables, Start Application, Port Configuration และ Health Check
+  สร้าง rollback.md เพื่อกำหนดแนวทางย้อนกลับไปใช้ Git Commit ก่อนหน้าหากพบปัญหา
+
+- Decision:
+  ใช้ Dockerfile แยกตาม Frontend และ Backend เพื่อกำหนดขั้นตอนการสร้าง Container ของแต่ละส่วน
+  ใช้ Docker Compose เพื่อจัดการการทำงานของ Frontend และ Backend ร่วมกัน
+  ใช้ .dockerignore เพื่อลดไฟล์ที่ไม่จำเป็นใน Build Context
+  ใช้ .env.example เพื่อแสดงตัวอย่างค่าการตั้งค่าโดยไม่เปิดเผยข้อมูลลับ
+  จัดทำ Deployment Documentation และ Rollback Plan เพื่อให้สามารถตรวจสอบและดำเนินการตามขั้นตอนได้
+
+- Verification:
+  ตรวจสอบโครงสร้างและเนื้อหาของ Dockerfile ทั้งสองส่วน
+  ตรวจสอบ docker-compose.yml และการกำหนด Port ของแต่ละ Service
+  ตรวจสอบ .dockerignore ว่ามีการยกเว้น node_modules และ .env
+  ตรวจสอบว่า .env ไม่ถูกติดตามโดย Git
+  ทดสอบ Backend Health Check ผ่าน GET /health และได้รับ HTTP 200 Response
+  ทดสอบ Frontend Production Build ด้วย npm run build และ Build สำเร็จ
+  ตรวจสอบเนื้อหา DEPLOYMENT.md และ rollback.md
+  ยังไม่ได้ทดสอบ Docker Build และ Container Runtime จริง
+
+- Lesson:
+  Dockerfile ใช้กำหนดขั้นตอนการสร้าง Container Image
+  Docker Compose ช่วยกำหนดและจัดการหลาย Services ภายในระบบเดียวกัน
+  .dockerignore ช่วยไม่ให้ไฟล์ที่ไม่จำเป็นถูกส่งเข้า Build Context
+  Environment Variables ช่วยแยกค่าการตั้งค่าออกจาก Source Code
+  .env.example ช่วยให้ผู้พัฒนาทราบว่าระบบต้องใช้ตัวแปรใดบ้างโดยไม่เปิดเผย Secret
+  Deployment Documentation ช่วยให้การติดตั้งและเริ่มต้นระบบมีขั้นตอนชัดเจน
+  Rollback ช่วยให้สามารถย้อนกลับไปใช้เวอร์ชันก่อนหน้าเมื่อพบปัญหาจากการเปลี่ยนแปลงระบบ
+  การจัดเตรียม Configuration ยังไม่ถือเป็นการยืนยันว่า Container สามารถทำงานได้จริง จำเป็นต้องทดสอบ Build และ Runtime เพิ่มเติม
+
+- Limitation:
+  ยังไม่ได้ติดตั้งและทดสอบ Docker Runtime บนเครื่องที่ใช้พัฒนา
+  ยังไม่ได้ทดสอบ Docker Image Build และ Container Run จริง
+  ยังไม่สามารถยืนยันการทำงานร่วมกันของ Frontend และ Backend ผ่าน Docker Compose
+  การตรวจสอบช่องโหว่ของ Base Image ยังพบรายการที่ต้องพิจารณาเพิ่มเติม
+
+- Tags:
+  docker, dockerfile, docker-compose, container,
+  deployment, environment-variables, dockerignore,
+  health-check, rollback, security
+
+- RAG ready: true

@@ -435,3 +435,59 @@ Verification:
 
 Limitation:
 Smoke Test ครอบคลุมเฉพาะกรณีทดสอบที่กำหนด ไม่สามารถยืนยันได้ว่าระบบไม่มีข้อผิดพลาดทั้งหมด และการศึกษา CI Concept ยังไม่ครอบคลุมถึงการติดตั้งระบบ CI Pipeline ที่ทำงานอัตโนมัติจริง
+
+
+## RT-013: Docker Configuration and Deployment Rehearsal
+
+Problem:
+โปรเจกต์ Campus Coffee Shop App มี Frontend และ Backend ที่สามารถทำงานแยกกันได้ แต่ยังไม่มี Configuration สำหรับการ Deploy ผ่าน Container และยังไม่มีเอกสารกำหนดขั้นตอนการติดตั้ง ตรวจสอบ และย้อนกลับเวอร์ชันของระบบอย่างชัดเจน
+
+Prediction:
+คาดการณ์ว่าการสร้าง Dockerfile แยกตาม Frontend และ Backend ร่วมกับ Docker Compose จะช่วยให้กำหนดสภาพแวดล้อมและขั้นตอนการเริ่มต้นระบบได้เป็นระบบมากขึ้น นอกจากนี้การจัดทำ Deployment Documentation และ Rollback Plan จะช่วยให้สามารถตรวจสอบและจัดการปัญหาหลังการเปลี่ยนแปลงระบบได้
+
+Evidence:
+สร้าง backend/Dockerfile สำหรับ Backend โดยใช้ Node.js
+สร้าง frontend/Dockerfile สำหรับ Frontend โดยใช้ขั้นตอน Build และ Vite Preview
+สร้าง backend/.dockerignore และ frontend/.dockerignore
+สร้าง infra/docker-compose.yml สำหรับกำหนด Frontend และ Backend Services
+กำหนด Backend Port เป็น 3001 และ Frontend Preview Port เป็น 4173
+จัดเตรียม .env.example และ Environment Variables สำหรับแต่ละส่วน
+สร้าง infra/DEPLOYMENT.md เพื่ออธิบายขั้นตอนการติดตั้งและเริ่มต้นระบบ
+สร้าง infra/rollback.md เพื่ออธิบายแนวทางย้อนกลับไปใช้ Git Commit ก่อนหน้า
+ตรวจสอบ Backend Health Check ผ่าน GET /health และได้รับผลลัพธ์ตามที่คาดไว้
+ทดสอบ Frontend ด้วย npm run build และ Build สำเร็จ
+ตรวจสอบ Docker Base Image และพบรายการช่องโหว่ที่ต้องพิจารณาเพิ่มเติม
+
+Options:
+1. ติดตั้ง Docker Runtime และทดสอบ Build กับ Run Container จริง
+2. จัดเตรียม Docker Configuration และเอกสาร Deployment ไว้ก่อน โดยระบุข้อจำกัดว่ายังไม่ได้ทดสอบ Runtime
+3. ไม่จัดเตรียม Docker Configuration และใช้เฉพาะวิธีเริ่มต้น Frontend และ Backend แบบแยกกัน
+
+Decision:
+เลือกแนวทางที่ 2 โดยจัดเตรียม Dockerfile, Docker Compose และเอกสารที่เกี่ยวข้องให้ครบตามขอบเขตงาน แต่ยังไม่กล่าวอ้างว่า Docker Build หรือ Container Run สำเร็จ เนื่องจากยังไม่ได้ทดสอบผ่าน Docker Runtime จริง
+
+Reason:
+การจัดเตรียม Configuration และเอกสารช่วยกำหนดแนวทางการ Deploy ของระบบได้ แม้ยังไม่มีการทดสอบ Container จริงก็ตาม การระบุข้อจำกัดอย่างชัดเจนช่วยแยกผลการตรวจสอบที่สำเร็จแล้วออกจากส่วนที่ยังต้องทดสอบเพิ่มเติม
+
+Verification:
+ตรวจสอบ Backend Health Check และได้รับ HTTP 200 Response
+ตรวจสอบ Frontend Production Build ด้วย npm run build และ Build สำเร็จ
+ตรวจสอบ Dockerfile ของ Frontend และ Backend
+ตรวจสอบ Docker Compose Services และ Port Configuration
+ตรวจสอบ .dockerignore และ Environment Variables
+ตรวจสอบว่า .env และ backend/.env ไม่ถูกติดตามโดย Git
+ตรวจสอบ Deployment Documentation และ Rollback Plan
+ยังไม่ได้ตรวจสอบผล Docker Build และ Container Runtime จริง
+
+Security:
+ไม่ Commit ไฟล์ .env ที่มีค่าการตั้งค่าจริง
+ใช้ .env.example สำหรับแสดงตัวอย่าง Environment Variables
+ใช้ .dockerignore เพื่อป้องกันการนำไฟล์ .env และ node_modules เข้า Build Context
+ตรวจสอบช่องโหว่ของ Base Image ก่อนนำไปใช้งานจริง
+ไม่ถือว่าการสร้าง Dockerfile เป็นการยืนยันว่า Image ปลอดภัย
+
+Limitation:
+ยังไม่ได้ติดตั้ง Docker Runtime
+ยังไม่ได้ทดสอบ Docker Build และ Container Run
+ยังไม่ได้ยืนยันการเชื่อมต่อระหว่าง Frontend และ Backend ภายใน Docker Compose
+ยังมีรายการช่องโหว่ของ Base Image ที่ต้องตรวจสอบและพิจารณาแก้ไขเพิ่มเติม

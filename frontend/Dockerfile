@@ -1,5 +1,4 @@
-
-FROM node:22-alpine AS builder
+FROM node:24-alpine3.23 AS builder
 
 WORKDIR /app
 
