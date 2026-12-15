@@ -228,7 +228,7 @@ Limitation:
 จึงยังไม่สามารถยืนยันผล CRUD จริง
 
 
-## RT-007: Order Management with Mock Data
+## RT-008: Order Management with Mock Data
 
 Problem:
 Frontend ไม่สามารถเชื่อมต่อ Backend API ได้
@@ -277,7 +277,7 @@ Limitation:
 ยังไม่ได้เชื่อมต่อ Backend API จริง
 
 
-## RT-008: Backend Foundation with Node.js and Express
+## RT-009: Backend Foundation with Node.js and Express
 
 Problem:
 โปรเจกต์มี Frontend แล้ว
@@ -491,3 +491,56 @@ Limitation:
 ยังไม่ได้ทดสอบ Docker Build และ Container Run
 ยังไม่ได้ยืนยันการเชื่อมต่อระหว่าง Frontend และ Backend ภายใน Docker Compose
 ยังมีรายการช่องโหว่ของ Base Image ที่ต้องตรวจสอบและพิจารณาแก้ไขเพิ่มเติม
+
+
+## RT-014: Learning Journey Dataset and RAG Readiness
+
+- Week: 14
+- Lab: 14
+- Topic: Learning Journey Dataset, Reasoning Trace, Prompt Playbook และ RAG Readiness
+
+### 1. Problem
+ข้อมูลจากการพัฒนาโปรเจกต์ใน Lab 01–13 มีทั้งปัญหาที่พบ แนวทางแก้ไข การตัดสินใจ ผลการตรวจสอบ และข้อจำกัด แต่ข้อมูลเหล่านี้ยังไม่ได้ถูกรวบรวมให้อยู่ในรูปแบบเดียวกัน จึงต้องจัดระเบียบข้อมูลและตรวจสอบความพร้อมก่อนนำไปใช้เป็น Dataset สำหรับค้นคืนความรู้
+
+### 2. Evidence
+- `LearningJourneyDataset.md` มีข้อมูลตั้งแต่ LJ-001 ถึง LJ-013 รวม 13 Entries
+- `ReasoningTrace.md` มีข้อมูลตั้งแต่ RT-001 ถึง RT-013 รวม 13 Entries
+- `PromptPlaybook.md` มีตัวอย่าง Bad Prompt และ Improved Prompt จำนวน 5 คู่
+- มีกรณีตรวจสอบและแก้ไขคำแนะนำจาก AI โดยพบว่าคำแนะนำบางส่วนกล่าวถึงไฟล์ Backend ที่ไม่มีอยู่ในโครงสร้างโปรเจกต์จริง จึงต้องชี้แจงโครงสร้างไฟล์ที่มีอยู่ก่อนดำเนินการต่อ
+- `learning-journey.sample.jsonl` มีข้อมูล 13 Records โดยแต่ละบรรทัดจัดเก็บเป็น JSON Object
+
+### 3. Options
+- เก็บข้อมูลทั้งหมดไว้ในเอกสาร Markdown เพียงไฟล์เดียว ซึ่งทำให้ง่ายต่อการอ่าน แต่แยกค้นหาตามประเภทข้อมูลได้ไม่สะดวก
+- แยกข้อมูลเป็น Learning Journey, Reasoning Trace และ Prompt Playbook เพื่อให้แต่ละไฟล์มีหน้าที่ชัดเจน
+- จัดเก็บข้อมูลเพิ่มเติมในรูปแบบ JSONL เพื่อรองรับการประมวลผลและการนำไปใช้งานต่อ
+
+### 4. Decision
+เลือกแยกข้อมูลตามวัตถุประสงค์ของแต่ละไฟล์ และจัดทำ JSONL เป็นข้อมูลตัวอย่างเพิ่มเติม โดยกำหนดให้
+- Learning Journey บันทึกประสบการณ์และบทเรียนจากแต่ละ Lab
+- Reasoning Trace บันทึกหลักฐาน ทางเลือก เหตุผลในการตัดสินใจ และผลการตรวจสอบ
+- Prompt Playbook บันทึกตัวอย่างการปรับปรุง Prompt และแนวทางประเมินคำแนะนำจาก AI
+- JSONL จัดเก็บข้อมูลในรูปแบบ Structured Data โดยแยกหนึ่ง Record ต่อหนึ่งบรรทัด
+
+### 5. Verification
+- ตรวจสอบจำนวน Entries ใน Learning Journey และ Reasoning Trace
+- ตรวจสอบจำนวนคู่ Bad Prompt และ Improved Prompt
+- ตรวจสอบว่ามีตัวอย่างการแก้ไขคำแนะนำจาก AI ตามประวัติการทำงานจริง
+- ใช้ PowerShell `Get-Content` เพื่อนับจำนวนบรรทัดในไฟล์ JSONL ได้ 13 Records
+- ใช้ `ConvertFrom-Json` ตรวจสอบ JSON ทีละบรรทัด และพบว่าทั้ง 13 Records ผ่านการตรวจสอบรูปแบบ
+- ตรวจสอบว่าไฟล์ที่จัดทำมี Context, Evidence, Verification และ Limitation ประกอบตามความเหมาะสม
+- ยังไม่ได้ทดสอบการค้นคืนข้อมูลด้วยระบบ RAG จริง
+
+### 6. Outcome
+ได้จัดทำเอกสาร Learning Journey, Reasoning Trace, Prompt Playbook และ JSONL เพื่อรวบรวมข้อมูลการเรียนรู้จาก Lab 01–13 โดยตรวจสอบรูปแบบ JSONL ทั้ง 13 Records ผ่านแล้ว อย่างไรก็ตาม ผลลัพธ์นี้เป็นการจัดเตรียมและตรวจสอบ Dataset เบื้องต้น ไม่ใช่ผลการทดสอบระบบ RAG
+
+### 7. Lesson
+การจัดเก็บข้อมูลเพื่อใช้ค้นคืนความรู้ควรคำนึงถึงโครงสร้างและคุณภาพของข้อมูล ไม่ใช่เพียงจำนวน Records เท่านั้น โดยแต่ละ Record ควรมีบริบทเพียงพอ มีหลักฐานรองรับ มีผลการตรวจสอบที่แยกจากผลลัพธ์ และระบุข้อจำกัดอย่างตรงไปตรงมา
+
+### 8. Limitation
+- ยังไม่ได้ทดสอบ Dataset กับระบบ RAG จริง
+- การตรวจสอบ JSONL ครอบคลุมความถูกต้องของรูปแบบ JSON แต่ยังไม่ใช่การตรวจสอบความถูกต้องเชิงความหมายของทุก Field
+- ตัวอย่าง Prompt บางส่วนเป็นข้อความที่เรียบเรียงขึ้นเพื่อการเรียนรู้ ไม่ใช่ประวัติการสนทนาจริงทั้งหมด
+- ข้อมูลที่รวบรวมขึ้นอยู่กับหลักฐานและประสบการณ์ที่มีการบันทึกไว้ในแต่ละ Lab
+
+### 9. Tags
+learning-journey, reasoning-trace, prompt-playbook, jsonl, dataset, rag-readiness, verification, documentation

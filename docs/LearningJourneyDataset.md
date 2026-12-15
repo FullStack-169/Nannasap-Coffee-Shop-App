@@ -592,59 +592,118 @@
 
 ## LJ-013: Docker Configuration and Deployment Rehearsal
 
-- Week: 13
-- Lab: 13
+- Week: สัปดาห์ที่ 13
+- Lab: Lab 13
 - Topic: Docker, Docker Compose, Deployment Configuration และ Rollback
 
 - Problem:
-  โปรเจกต์มี Frontend และ Backend ที่สามารถทำงานแยกกันได้ แต่ยังไม่มีการจัดเตรียม Configuration สำหรับการ Deploy ผ่าน Container อย่างเป็นระบบ จึงต้องเตรียม Dockerfile และ Docker Compose เพื่อกำหนดวิธี Build และเริ่มต้นแต่ละ Service รวมถึงจัดทำเอกสารสำหรับการติดตั้ง การตรวจสอบระบบ และการย้อนกลับไปใช้เวอร์ชันก่อนหน้า
+  โปรเจกต์มี Frontend และ Backend ที่สามารถทำงานแยกกันได้ แต่ยังไม่มีการจัดเตรียม Configuration สำหรับการ Deploy ผ่าน Container อย่างเป็นระบบ จึงต้องเตรียม Dockerfile และ Docker Compose สำหรับกำหนดขั้นตอนการ Build และการเริ่มต้นแต่ละ Service รวมถึงจัดทำเอกสารที่อธิบายการติดตั้ง การตั้งค่า Environment Variables การตรวจสอบระบบ และการย้อนกลับไปใช้เวอร์ชันก่อนหน้า
 
 - Evidence:
-  สร้าง Dockerfile สำหรับ Backend โดยใช้ Node.js และกำหนดขั้นตอนติดตั้ง Dependencies และเริ่มต้น Server
-  สร้าง Dockerfile สำหรับ Frontend โดยกำหนดขั้นตอน Build React Application และเริ่มต้น Vite Preview Server
-  สร้าง .dockerignore เพื่อไม่รวมไฟล์ที่ไม่จำเป็น เช่น node_modules และ .env ใน Build Context
-  สร้าง docker-compose.yml เพื่อกำหนด Services สำหรับ Frontend และ Backend
-  กำหนด Port สำหรับ Frontend Preview เป็น 4173 และ Backend เป็น 3001
-  จัดเตรียม .env.example สำหรับแสดงตัวอย่าง Environment Variables
-  สร้าง DEPLOYMENT.md เพื่ออธิบาย Requirements, Installation, Environment Variables, Start Application, Port Configuration และ Health Check
-  สร้าง rollback.md เพื่อกำหนดแนวทางย้อนกลับไปใช้ Git Commit ก่อนหน้าหากพบปัญหา
+  - สร้าง Dockerfile สำหรับ Backend โดยใช้ Node.js และกำหนดขั้นตอนติดตั้ง Dependencies และเริ่มต้น Server
+  - สร้าง Dockerfile สำหรับ Frontend โดยกำหนดขั้นตอน Build React Application และเริ่มต้น Vite Preview Server
+  - สร้าง `.dockerignore` เพื่อยกเว้นไฟล์ที่ไม่จำเป็น เช่น `node_modules` และ `.env` ออกจาก Build Context
+  - สร้าง `docker-compose.yml` เพื่อกำหนด Services สำหรับ Frontend และ Backend
+  - กำหนด Port สำหรับ Frontend Preview เป็น `4173` และ Backend เป็น `3001`
+  - จัดเตรียม `.env.example` เพื่อแสดงตัวอย่าง Environment Variables ที่จำเป็นต่อการตั้งค่าระบบ
+  - สร้าง `DEPLOYMENT.md` เพื่ออธิบาย Requirements, Installation, Environment Variables, Start Application, Port Configuration และ Health Check
+  - สร้าง `rollback.md` เพื่ออธิบายแนวทางย้อนกลับไปใช้ Git Commit ก่อนหน้าเมื่อพบปัญหา
+  - ตรวจสอบ Backend Health Check ผ่าน `GET /health` และได้รับ HTTP 200 Response
+  - ทดสอบ Frontend Production Build ด้วย `npm run build` และ Build สำเร็จ
+  - ยังไม่ได้ทดสอบ Docker Image Build และ Container Runtime จริง เนื่องจากไม่ได้ติดตั้ง Docker Runtime บนเครื่องที่ใช้พัฒนา
 
 - Decision:
-  ใช้ Dockerfile แยกตาม Frontend และ Backend เพื่อกำหนดขั้นตอนการสร้าง Container ของแต่ละส่วน
-  ใช้ Docker Compose เพื่อจัดการการทำงานของ Frontend และ Backend ร่วมกัน
-  ใช้ .dockerignore เพื่อลดไฟล์ที่ไม่จำเป็นใน Build Context
-  ใช้ .env.example เพื่อแสดงตัวอย่างค่าการตั้งค่าโดยไม่เปิดเผยข้อมูลลับ
-  จัดทำ Deployment Documentation และ Rollback Plan เพื่อให้สามารถตรวจสอบและดำเนินการตามขั้นตอนได้
+  - แยก Dockerfile ระหว่าง Frontend และ Backend เพื่อกำหนดขั้นตอนการสร้าง Container Image ของแต่ละส่วน
+  - ใช้ Docker Compose เพื่อกำหนดการทำงานของ Frontend และ Backend ภายใน Configuration เดียวกัน
+  - ใช้ `.dockerignore` เพื่อยกเว้นไฟล์ที่ไม่จำเป็นออกจาก Build Context
+  - ใช้ `.env.example` เพื่อแสดงตัวแปรที่ระบบต้องใช้ โดยไม่เปิดเผยข้อมูลลับ
+  - จัดทำ Deployment Documentation และ Rollback Plan เพื่อให้มีขั้นตอนสำหรับการติดตั้ง การตรวจสอบ และการย้อนกลับไปใช้เวอร์ชันก่อนหน้า
 
 - Verification:
-  ตรวจสอบโครงสร้างและเนื้อหาของ Dockerfile ทั้งสองส่วน
-  ตรวจสอบ docker-compose.yml และการกำหนด Port ของแต่ละ Service
-  ตรวจสอบ .dockerignore ว่ามีการยกเว้น node_modules และ .env
-  ตรวจสอบว่า .env ไม่ถูกติดตามโดย Git
-  ทดสอบ Backend Health Check ผ่าน GET /health และได้รับ HTTP 200 Response
-  ทดสอบ Frontend Production Build ด้วย npm run build และ Build สำเร็จ
-  ตรวจสอบเนื้อหา DEPLOYMENT.md และ rollback.md
-  ยังไม่ได้ทดสอบ Docker Build และ Container Runtime จริง
+  **สิ่งที่ตรวจสอบหรือทดสอบแล้ว**
+  - ตรวจสอบโครงสร้างและเนื้อหาของ Dockerfile ทั้งสองส่วน
+  - ตรวจสอบ `docker-compose.yml` และการกำหนด Port ของแต่ละ Service
+  - ตรวจสอบ `.dockerignore` ว่ามีการยกเว้น `node_modules` และ `.env`
+  - ตรวจสอบว่า `.env` ไม่ถูกติดตามโดย Git
+  - ทดสอบ Backend Health Check ผ่าน `GET /health` และได้รับ HTTP 200 Response
+  - ทดสอบ Frontend Production Build ด้วย `npm run build` และ Build สำเร็จ
+  - ตรวจสอบเนื้อหาของ `DEPLOYMENT.md` และ `rollback.md`
+  
+  **สิ่งที่ยังไม่ได้ทดสอบ**
+  - Docker Image Build
+  - Container Runtime และการเริ่มต้น Container
+  - การทำงานร่วมกันของ Frontend และ Backend ผ่าน Docker Compose
 
 - Lesson:
-  Dockerfile ใช้กำหนดขั้นตอนการสร้าง Container Image
-  Docker Compose ช่วยกำหนดและจัดการหลาย Services ภายในระบบเดียวกัน
-  .dockerignore ช่วยไม่ให้ไฟล์ที่ไม่จำเป็นถูกส่งเข้า Build Context
-  Environment Variables ช่วยแยกค่าการตั้งค่าออกจาก Source Code
-  .env.example ช่วยให้ผู้พัฒนาทราบว่าระบบต้องใช้ตัวแปรใดบ้างโดยไม่เปิดเผย Secret
-  Deployment Documentation ช่วยให้การติดตั้งและเริ่มต้นระบบมีขั้นตอนชัดเจน
-  Rollback ช่วยให้สามารถย้อนกลับไปใช้เวอร์ชันก่อนหน้าเมื่อพบปัญหาจากการเปลี่ยนแปลงระบบ
-  การจัดเตรียม Configuration ยังไม่ถือเป็นการยืนยันว่า Container สามารถทำงานได้จริง จำเป็นต้องทดสอบ Build และ Runtime เพิ่มเติม
+  - Dockerfile ใช้กำหนดขั้นตอนการสร้าง Container Image
+  - Docker Compose ช่วยกำหนดและจัดการหลาย Services ภายในระบบเดียวกัน
+  - `.dockerignore` ช่วยยกเว้นไฟล์ที่ไม่จำเป็นออกจาก Build Context
+  - Environment Variables ช่วยแยกค่าการตั้งค่าออกจาก Source Code
+  - `.env.example` ช่วยให้ผู้พัฒนาทราบว่าระบบต้องใช้ตัวแปรใดบ้าง โดยไม่เปิดเผย Secret
+  - Deployment Documentation ช่วยให้การติดตั้งและเริ่มต้นระบบมีขั้นตอนที่ชัดเจน
+  - Rollback ช่วยให้สามารถย้อนกลับไปใช้เวอร์ชันก่อนหน้าเมื่อพบปัญหาจากการเปลี่ยนแปลงระบบ
+  - การจัดเตรียม Configuration และการตรวจสอบ Source Files ยังไม่ถือเป็นการยืนยันว่า Container สามารถทำงานได้จริง จำเป็นต้องทดสอบ Docker Build และ Runtime เพิ่มเติม
 
 - Limitation:
-  ยังไม่ได้ติดตั้งและทดสอบ Docker Runtime บนเครื่องที่ใช้พัฒนา
-  ยังไม่ได้ทดสอบ Docker Image Build และ Container Run จริง
-  ยังไม่สามารถยืนยันการทำงานร่วมกันของ Frontend และ Backend ผ่าน Docker Compose
-  การตรวจสอบช่องโหว่ของ Base Image ยังพบรายการที่ต้องพิจารณาเพิ่มเติม
+  - ยังไม่ได้ติดตั้งและทดสอบ Docker Runtime บนเครื่องที่ใช้พัฒนา
+  - ยังไม่ได้ทดสอบ Docker Image Build และ Container Run จริง
+  - ยังไม่สามารถยืนยันการทำงานร่วมกันของ Frontend และ Backend ผ่าน Docker Compose
+  - การตรวจสอบช่องโหว่ของ Base Image ยังพบรายการที่ต้องพิจารณาเพิ่มเติม
 
 - Tags:
-  docker, dockerfile, docker-compose, container,
-  deployment, environment-variables, dockerignore,
-  health-check, rollback, security
+  docker, dockerfile, docker-compose, container, deployment, environment-variables, dockerignore, health-check, rollback, security
+
+- RAG ready: true
+
+
+## LJ-014: Learning Journey Dataset and RAG Readiness
+
+- Week: 14
+- Lab: 14
+- Topic: Learning Journey Dataset, Reasoning Trace, Prompt Playbook และ RAG Readiness
+
+- Problem:
+  ข้อมูลการเรียนรู้และการพัฒนาโปรเจกต์จาก Lab ก่อนหน้ายังกระจายอยู่ในเอกสารหลายส่วน ทำให้การค้นหาปัญหา วิธีแก้ไข หลักฐานการตรวจสอบ และบทเรียนที่ได้รับทำได้ไม่สะดวก จึงต้องรวบรวมข้อมูลให้เป็นรูปแบบที่มีโครงสร้างและสามารถนำไปใช้ค้นคืนความรู้ภายหลังได้
+
+- Evidence:
+  - รวบรวมประสบการณ์การพัฒนาโปรเจกต์ตั้งแต่ Lab 01–13 ลงใน `docs/LearningJourneyDataset.md` รวม 13 Entries ตั้งแต่ LJ-001 ถึง LJ-013
+  - จัดทำ `docs/ReasoningTrace.md` เพื่อบันทึกหลักฐาน ทางเลือก การตัดสินใจ วิธีตรวจสอบ และข้อจำกัดของแต่ละ Lab
+  - จัดทำ `docs/PromptPlaybook.md` โดยรวบรวมตัวอย่าง Bad Prompt และ Improved Prompt จำนวน 5 คู่ พร้อมอธิบายปัญหาและเหตุผลในการปรับปรุง Prompt
+  - เพิ่มตัวอย่างกรณีการแก้ไขคำแนะนำจาก AI โดยอ้างอิงจากประวัติการทำงานจริง เพื่อแสดงให้เห็นถึงการตรวจสอบคำแนะนำก่อนนำไปใช้
+  - จัดทำ `data/learning-journey.sample.jsonl` โดยแปลงข้อมูล Learning Journey เป็น JSONL จำนวน 13 Records
+  - ตรวจสอบไฟล์ JSONL ด้วย PowerShell และ `ConvertFrom-Json` พบว่าข้อมูล JSON ทั้ง 13 บรรทัดมีรูปแบบถูกต้อง
+
+- Decision:
+  - ใช้ `LearningJourneyDataset.md` เป็นเอกสารหลักสำหรับรวบรวมประสบการณ์ ปัญหา วิธีแก้ไข และบทเรียนจากแต่ละ Lab
+  - ใช้ `ReasoningTrace.md` เพื่อบันทึกกระบวนการคิดและเหตุผลประกอบการตัดสินใจ โดยแยก Evidence, Options, Decision และ Verification ให้ชัดเจน
+  - ใช้ `PromptPlaybook.md` เพื่อเปรียบเทียบลักษณะของ Prompt ที่ยังไม่ชัดเจนกับ Prompt ที่ปรับปรุงแล้ว
+  - ใช้ JSONL เพื่อจัดเก็บข้อมูลในรูปแบบที่แต่ละบรรทัดเป็น JSON Object แยกจากกันและสามารถนำไปประมวลผลต่อได้
+  - พิจารณา RAG readiness โดยตรวจสอบว่าข้อมูลมี Context เพียงพอ ไม่มี Secret หรือข้อมูลส่วนตัวอ่อนไหว มี Verification และมี Lesson ที่สามารถนำกลับมาใช้ได้
+
+- Verification:
+  - ตรวจสอบว่ามีไฟล์เอกสารทั้ง 4 รายการตามข้อกำหนดของ Lab 14
+  - ตรวจสอบจำนวน Learning Journey Entries ได้ 13 รายการ
+  - ตรวจสอบจำนวน Reasoning Trace Entries ได้ 13 รายการ
+  - ตรวจสอบ Bad Prompt และ Improved Prompt ได้ 5 คู่
+  - ตรวจสอบว่ามีตัวอย่างการแก้ไขคำแนะนำจาก AI อย่างน้อย 1 กรณี
+  - ตรวจสอบไฟล์ JSONL ด้วย PowerShell และ `ConvertFrom-Json` พบว่าทั้ง 13 Records สามารถแปลงเป็น JSON Object ได้โดยไม่มีข้อผิดพลาด
+  - ยังไม่ได้ทดสอบการนำ Dataset ไปใช้งานกับระบบ RAG จริง
+
+- Lesson:
+  - Learning Journey Dataset ช่วยรวบรวมประสบการณ์การเรียนรู้ให้เป็นข้อมูลที่มีโครงสร้างและค้นหาได้สะดวก
+  - Reasoning Trace ช่วยให้เห็นเหตุผลเบื้องหลังการเลือกแนวทางแก้ไข ไม่ได้บันทึกเพียงผลลัพธ์สุดท้าย
+  - Prompt Playbook ช่วยให้เข้าใจว่าการระบุบริบท ปัญหา และสิ่งที่ต้องการตรวจสอบอย่างชัดเจนช่วยให้ได้คำตอบที่ตรงประเด็นมากขึ้น
+  - การตรวจสอบคำแนะนำจาก AI ก่อนนำไปใช้ช่วยลดความเสี่ยงจากคำแนะนำที่ไม่ตรงกับโครงสร้างหรือสถานะจริงของโปรเจกต์
+  - JSONL ช่วยจัดเก็บข้อมูลแบบแยก Record ซึ่งสะดวกต่อการนำไปประมวลผลด้วยโปรแกรม
+  - RAG readiness เป็นการประเมินความพร้อมของข้อมูลสำหรับการนำไปใช้ค้นคืนความรู้ ไม่ได้หมายความว่าได้สร้างหรือทดสอบระบบ RAG แล้ว
+
+- Limitation:
+  - Dataset ครอบคลุมประสบการณ์ที่บันทึกไว้ใน Lab 01–13 เท่านั้น
+  - ตัวอย่าง Bad Prompt และ Improved Prompt บางส่วนเป็นตัวอย่างที่เรียบเรียงขึ้นเพื่อแสดงแนวทางการเขียน Prompt ไม่ใช่ข้อความสนทนาจริงทั้งหมด
+  - การตรวจสอบ JSONL ยืนยันเฉพาะความถูกต้องของรูปแบบ JSON แต่ไม่ได้ยืนยันความถูกต้องของเนื้อหาทุก Field
+  - ยังไม่ได้เชื่อมต่อ Dataset กับระบบ RAG หรือทดสอบการค้นคืนข้อมูลจริง
+
+- Tags:
+  learning-journey, reasoning-trace, prompt-playbook, dataset, jsonl, rag, rag-readiness, verification, documentation
 
 - RAG ready: true
