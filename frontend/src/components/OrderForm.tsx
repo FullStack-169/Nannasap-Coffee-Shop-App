@@ -112,6 +112,8 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
                         }}
                     >
 
+                        <option value="">เลือกเครื่องดื่ม</option>
+
                         {drinks.map((drink) => (
                             <option
                                 key={drink.id}
