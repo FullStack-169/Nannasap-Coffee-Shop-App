@@ -1,11 +1,9 @@
-
 import { useState } from "react";
 
 import DrinkCard from "./DrinkCard";
 import { drinks } from "../data/drinks";
 
 function DrinkMenu() {
-
     const [selectedCategory, setSelectedCategory] =
         useState("All");
 
@@ -38,7 +36,7 @@ function DrinkMenu() {
 
             {filteredDrinks.length === 0 ? (
 
-                <p>
+                <p className="order-empty">
                     ไม่พบเครื่องดื่มในหมวดหมู่นี้
                 </p>
 

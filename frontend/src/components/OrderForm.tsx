@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 
 import type { OrderFormData } from "../types/order";
+import { drinks } from "../data/drinks";
 
 type OrderFormProps = {
     onAddOrder: (formData: OrderFormData) => void;
@@ -9,7 +9,6 @@ type OrderFormProps = {
 
 function OrderForm({ onAddOrder }: OrderFormProps) {
 
-    // เก็บข้อมูลที่ผู้ใช้กรอกในแบบฟอร์ม
     const [formData, setFormData] = useState<OrderFormData>({
         customerName: "",
         drinkId: "",
@@ -17,20 +16,24 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
         note: ""
     });
 
-    // เก็บสถานะการส่งคำสั่งซื้อ
     const [submitStatus, setSubmitStatus] = useState<
         "idle" | "success" | "error"
     >("idle");
 
-    // เก็บข้อความแจ้งเตือน
     const [errorMessage, setErrorMessage] = useState("");
 
-    // จัดการเมื่อผู้ใช้กดปุ่มสั่งเครื่องดื่ม
-    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const selectedDrink = drinks.find(
+        (drink) => drink.id === formData.drinkId
+    );
 
+    const totalPrice =
+        selectedDrink && formData.quantity > 0
+            ? selectedDrink.price * formData.quantity
+            : 0;
+
+    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        // ตรวจสอบข้อมูลเบื้องต้น
         if (formData.customerName.trim() === "") {
             setErrorMessage("กรุณากรอกชื่อผู้สั่ง");
             setSubmitStatus("error");
@@ -43,19 +46,17 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
             return;
         }
 
-        if (formData.quantity < 1) {
-            setErrorMessage("จำนวนแก้วต้องไม่น้อยกว่า 1");
+        if (!Number.isInteger(formData.quantity) || formData.quantity < 1) {
+            setErrorMessage("จำนวนแก้วต้องเป็นจำนวนเต็มตั้งแต่ 1 แก้วขึ้นไป");
             setSubmitStatus("error");
             return;
         }
 
-        // ส่งข้อมูลคำสั่งซื้อไปยัง App.tsx
         onAddOrder(formData);
 
         setSubmitStatus("success");
         setErrorMessage("");
 
-        // ล้างข้อมูลหลังจากเพิ่มคำสั่งซื้อสำเร็จ
         setFormData({
             customerName: "",
             drinkId: "",
@@ -80,13 +81,15 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
                     <input
                         id="customerName"
                         type="text"
+                        placeholder="ระบุชื่อของคุณ"
                         value={formData.customerName}
-                        onChange={(event) =>
+                        onChange={(event) => {
                             setFormData({
                                 ...formData,
                                 customerName: event.target.value
-                            })
-                        }
+                            });
+                            setSubmitStatus("idle");
+                        }}
                     />
 
                 </div>
@@ -100,29 +103,23 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
                     <select
                         id="drinkId"
                         value={formData.drinkId}
-                        onChange={(event) =>
+                        onChange={(event) => {
                             setFormData({
                                 ...formData,
                                 drinkId: event.target.value
-                            })
-                        }
+                            });
+                            setSubmitStatus("idle");
+                        }}
                     >
 
-                        <option value="">
-                            เลือกเครื่องดื่ม
-                        </option>
-
-                        <option value="americano">
-                            Americano
-                        </option>
-
-                        <option value="latte">
-                            Latte
-                        </option>
-
-                        <option value="matcha-latte">
-                            Matcha Latte
-                        </option>
+                        {drinks.map((drink) => (
+                            <option
+                                key={drink.id}
+                                value={drink.id}
+                            >
+                                {drink.name} — {drink.price} บาท
+                            </option>
+                        ))}
 
                     </select>
 
@@ -138,13 +135,15 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
                         id="quantity"
                         type="number"
                         min="1"
+                        step="1"
                         value={formData.quantity}
-                        onChange={(event) =>
+                        onChange={(event) => {
                             setFormData({
                                 ...formData,
                                 quantity: Number(event.target.value)
-                            })
-                        }
+                            });
+                            setSubmitStatus("idle");
+                        }}
                     />
 
                 </div>
@@ -157,27 +156,37 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
 
                     <textarea
                         id="note"
+                        placeholder="ระบุความหวาน ระดับน้ำแข็ง หรือรายละเอียดเพิ่มเติม"
                         value={formData.note}
-                        onChange={(event) =>
+                        onChange={(event) => {
                             setFormData({
                                 ...formData,
                                 note: event.target.value
-                            })
-                        }
+                            });
+                            setSubmitStatus("idle");
+                        }}
                     />
 
                 </div>
+
+                <p className="order-total">
+                    ยอดรวม: {totalPrice.toLocaleString("th-TH")} บาท
+                </p>
 
                 <button type="submit">
                     สั่งเครื่องดื่ม
                 </button>
 
                 {submitStatus === "success" && (
-                    <p>เพิ่มคำสั่งซื้อสำเร็จ</p>
+                    <p className="form-success">
+                        เพิ่มคำสั่งซื้อสำเร็จ
+                    </p>
                 )}
 
                 {submitStatus === "error" && (
-                    <p>{errorMessage}</p>
+                    <p className="form-error">
+                        {errorMessage}
+                    </p>
                 )}
 
             </form>

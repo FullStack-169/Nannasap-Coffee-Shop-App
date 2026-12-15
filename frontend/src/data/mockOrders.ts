@@ -23,7 +23,7 @@ export const mockOrders: Order[] = [
     {
         id: "ORD003",
         customerName: "วิชัย",
-        drinkId: "Cappuccino",
+        drinkId: "Matcha Latte",
         quantity: 1,
         note: "",
         status: "Pending",

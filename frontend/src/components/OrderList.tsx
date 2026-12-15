@@ -1,15 +1,23 @@
-
 import { useState } from "react";
 
 import type { Order } from "../types/order";
+import { drinks } from "../data/drinks";
 
 type OrderListProps = {
     orders: Order[];
     setOrders: React.Dispatch<React.SetStateAction<Order[]>>;
 };
 
-function OrderList({ orders, setOrders }: OrderListProps) {
+const statusLabels: Record<Order["status"], string> = {
+    Pending: "รอดำเนินการ",
+    Preparing: "กำลังเตรียม",
+    Completed: "เสร็จสิ้น"
+};
 
+const fallbackImage =
+    "https://images.unsplash.com/photo-1534778101976-62847782c213?w=200&q=80";
+
+function OrderList({ orders, setOrders }: OrderListProps) {
     const [filterStatus, setFilterStatus] = useState<
         "All" | "Pending" | "Preparing" | "Completed"
     >("All");
@@ -27,10 +35,7 @@ function OrderList({ orders, setOrders }: OrderListProps) {
         );
     }
 
-
-
     function handleDeleteOrder(orderId: string) {
-
         const confirmed = window.confirm(
             "คุณต้องการลบคำสั่งซื้อนี้ใช่หรือไม่?"
         );
@@ -46,8 +51,20 @@ function OrderList({ orders, setOrders }: OrderListProps) {
         );
     }
 
+    // ค้นหาข้อมูลเครื่องดื่มจาก drinks.ts ทั้งจาก id และ name
+    function getDrinkInfo(drinkKey: string) {
+        const foundDrink = drinks.find(
+            (drink) =>
+                drink.id.toLowerCase() === drinkKey.toLowerCase() ||
+                drink.name.toLowerCase() === drinkKey.toLowerCase()
+        );
 
-    // กรองรายการคำสั่งซื้อตามสถานะที่เลือก
+        return {
+            name: foundDrink ? foundDrink.name : drinkKey,
+            image: foundDrink ? foundDrink.image : fallbackImage
+        };
+    }
+
     const filteredOrders =
         filterStatus === "All"
             ? orders
@@ -56,15 +73,25 @@ function OrderList({ orders, setOrders }: OrderListProps) {
             );
 
     if (orders.length === 0) {
-        return <p>ยังไม่มีคำสั่งซื้อ</p>;
+        return (
+            <section className="order-list">
+                <div className="order-list-heading">
+                    <h2>รายการคำสั่งซื้อ</h2>
+                    <span className="order-count">0 รายการ</span>
+                </div>
+
+                <p className="order-empty">
+                    ยังไม่มีคำสั่งซื้อ
+                </p>
+            </section>
+        );
     }
 
-    
     return (
         <section className="order-list">
-
             <div className="order-list-heading">
                 <h2>รายการคำสั่งซื้อ</h2>
+
                 <span className="order-count">
                     {orders.length} รายการ
                 </span>
@@ -93,95 +120,109 @@ function OrderList({ orders, setOrders }: OrderListProps) {
             </div>
 
             {filteredOrders.length === 0 ? (
-
                 <p className="order-empty">
                     ไม่พบคำสั่งซื้อที่ตรงกับสถานะที่เลือก
                 </p>
-
             ) : (
-
                 <div className="order-grid">
+                    {filteredOrders.map((order) => {
+                        const drinkInfo = getDrinkInfo(order.drinkId);
 
-                    {filteredOrders.map((order) => (
+                        return (
+                            <article
+                                className="order-card"
+                                key={order.id}
+                            >
+                                <div className="order-card-header">
+                                    <span className="order-id">
+                                        {order.id}
+                                    </span>
 
-                        <article
-                            className="order-card"
-                            key={order.id}
-                        >
+                                    <span
+                                        className={`status-badge status-${order.status.toLowerCase()}`}
+                                    >
+                                        {statusLabels[order.status]}
+                                    </span>
+                                </div>
 
-                            <div className="order-card-header">
-                                <span className="order-id">
-                                    {order.id}
-                                </span>
+                                <div className="order-product">
+                                    <img
+                                        className="order-drink-image"
+                                        src={drinkInfo.image}
+                                        alt={drinkInfo.name}
+                                        loading="lazy"
+                                    />
 
-                                <span
-                                    className={`status-badge status-${order.status.toLowerCase()}`}
-                                >
-                                    {order.status}
-                                </span>
-                            </div>
+                                    <div>
+                                        <h3>{order.customerName}</h3>
 
-                            <div className="order-status-control">
+                                        <p className="order-drink">
+                                            {drinkInfo.name}
+                                        </p>
+                                    </div>
+                                </div>
 
-                                <label htmlFor={`status-${order.id}`}>
-                                    เปลี่ยนสถานะ
-                                </label>
+                                <div className="order-details">
+                                    <p>
+                                        <span>จำนวน</span>
+                                        <strong>
+                                            {order.quantity} แก้ว
+                                        </strong>
+                                    </p>
 
-                                <select
-                                    id={`status-${order.id}`}
-                                    value={order.status}
-                                    onChange={(event) =>
-                                        handleStatusChange(
-                                            order.id,
-                                            event.target.value as Order["status"]
-                                        )
+                                    <p>
+                                        <span>หมายเหตุ</span>
+                                        <strong>
+                                            {order.note || "-"}
+                                        </strong>
+                                    </p>
+                                </div>
+
+                                <div className="order-status-control">
+                                    <label htmlFor={`status-${order.id}`}>
+                                        เปลี่ยนสถานะ
+                                    </label>
+
+                                    <select
+                                        id={`status-${order.id}`}
+                                        value={order.status}
+                                        onChange={(event) =>
+                                            handleStatusChange(
+                                                order.id,
+                                                event.target.value as Order["status"]
+                                            )
+                                        }
+                                    >
+                                        <option value="Pending">
+                                            รอดำเนินการ
+                                        </option>
+
+                                        <option value="Preparing">
+                                            กำลังเตรียม
+                                        </option>
+
+                                        <option value="Completed">
+                                            เสร็จสิ้น
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className="delete-order-button"
+                                    onClick={() =>
+                                        handleDeleteOrder(order.id)
                                     }
                                 >
-        <option value="Pending">รอดำเนินการ</option>
-        <option value="Preparing">กำลังเตรียม</option>
-        <option value="Completed">เสร็จสิ้น</option>
-    </select>
-
-</div>
-
-
-                            <h3>{order.customerName}</h3>
-
-                            <p className="order-drink">
-                                {order.drinkId}
-                            </p>
-
-                            <div className="order-details">
-                                <p>
-                                    จำนวน
-                                    <strong>{order.quantity} แก้ว</strong>
-                                </p>
-
-                                <p>
-                                    หมายเหตุ
-                                    <strong>{order.note || "-"}</strong>
-                                </p>
-                            </div>
-
-                            <button
-                                type="button"
-                                className="delete-order-button"
-                                onClick={() => handleDeleteOrder(order.id)}
-                            >
-                                ลบคำสั่งซื้อ
-                            </button>
-
-                        </article>
-
-                    ))}
-
+                                    ลบคำสั่งซื้อ
+                                </button>
+                            </article>
+                        );
+                    })}
                 </div>
-
             )}
-
         </section>
     );
-
 }
 
 export default OrderList;

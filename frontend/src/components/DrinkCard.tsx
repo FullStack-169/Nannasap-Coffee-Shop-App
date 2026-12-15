@@ -1,4 +1,3 @@
-
 import type { Drink } from "../types/drink";
 
 type DrinkCardProps = {
@@ -10,23 +9,29 @@ function DrinkCard({ drink }: DrinkCardProps) {
     return (
         <article className="drink-card">
 
-            <h3>{drink.name}</h3>
+            <img
+                className="drink-image"
+                src={drink.image}
+                alt={drink.name}
+            />
 
-            <p>
-                ประเภท: {drink.category}
-            </p>
+            <div className="drink-card-content">
 
-            <p>
-                {drink.description}
-            </p>
+                <h3>{drink.name}</h3>
 
-            <p className="price">
-                ราคา {drink.price} บาท
-            </p>
+                <p className="price">
+                    {drink.price} บาท
+                </p>
 
-            <a href="#order">
-                เลือกเครื่องดื่มนี้
-            </a>
+                <p>
+                    {drink.description}
+                </p>
+
+                <a href="#order">
+                    + เลือกเครื่องดื่มนี้
+                </a>
+
+            </div>
 
         </article>
     );

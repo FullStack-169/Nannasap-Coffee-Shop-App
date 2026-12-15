@@ -1,6 +1,4 @@
-
 function SiteNavigation() {
-
     return (
         <nav className="site-nav">
 
