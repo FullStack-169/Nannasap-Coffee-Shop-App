@@ -1,28 +1,46 @@
 
 import express from "express";
 import dotenv from "dotenv";
-import orderRoutes from "./routes/orders.js";
+import ordersRouter from "./routes/orders.js";
+import connectDatabase from "./config/database.js";
+import cors from "cors";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
+app.use(express.json());
+
 // Middleware
 app.use(express.json());
 
-// Health Check API
+// Health Check
 app.get("/health", (req, res) => {
-  res.status(200).json({
+  res.json({
     status: "ok",
     service: "campus-coffee-queue-api",
   });
 });
 
-// Order Routes
-app.use("/api/orders", orderRoutes);
+// API Routes
+app.use("/api/orders", ordersRouter);
 
 // Start Server
-app.listen(PORT, () => {
-  console.log(`Backend Server is running on port ${PORT}`);
-});
+const startServer = async () => {
+  await connectDatabase();
+
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+};
+
+startServer();

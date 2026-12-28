@@ -1,10 +1,11 @@
+
 import { useState } from "react";
 
-import type { OrderFormData } from "../types/order";
+import type { Order, OrderFormData } from "../types/order";
 import { drinks } from "../data/drinks";
 
 type OrderFormProps = {
-    onAddOrder: (formData: OrderFormData) => void;
+    onAddOrder: (formData: OrderFormData) => Promise<Order>;
 };
 
 function OrderForm({ onAddOrder }: OrderFormProps) {
@@ -20,6 +21,7 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
         "idle" | "success" | "error"
     >("idle");
 
+    const [savedOrderNumber, setSavedOrderNumber] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
 
     const selectedDrink = drinks.find(
@@ -31,7 +33,7 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
             ? selectedDrink.price * formData.quantity
             : 0;
 
-    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         if (formData.customerName.trim() === "") {
@@ -52,17 +54,25 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
             return;
         }
 
-        onAddOrder(formData);
+        try {
+            setSubmitStatus("idle");
+            setErrorMessage("");
 
-        setSubmitStatus("success");
-        setErrorMessage("");
+            const savedOrder = await onAddOrder(formData);
 
-        setFormData({
-            customerName: "",
-            drinkId: "",
-            quantity: 1,
-            note: ""
-        });
+            setSavedOrderNumber(savedOrder.orderNumber);
+            setSubmitStatus("success");
+
+            setFormData({
+                customerName: "",
+                drinkId: "",
+                quantity: 1,
+                note: ""
+            });
+        } catch {
+            setSubmitStatus("error");
+            setErrorMessage("ไม่สามารถบันทึกคำสั่งซื้อได้ กรุณาลองอีกครั้ง");
+        }
     }
 
     return (
@@ -180,9 +190,9 @@ function OrderForm({ onAddOrder }: OrderFormProps) {
                 </button>
 
                 {submitStatus === "success" && (
-                    <p className="form-success">
-                        เพิ่มคำสั่งซื้อสำเร็จ
-                    </p>
+                    <div className="form-success">
+                        <p>เพิ่มคำสั่งซื้อสำเร็จ!</p>
+                    </div>
                 )}
 
                 {submitStatus === "error" && (

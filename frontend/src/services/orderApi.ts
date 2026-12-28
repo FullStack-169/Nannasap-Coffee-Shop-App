@@ -1,121 +1,85 @@
 
 import type { Order, NewOrder } from "../types/order";
 
-// URL ของ Backend API
 const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL ??
-    "http://localhost:3001";
+  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
 
-// จัดการ Error ที่ได้รับจาก API
-
-export class ApiError extends Error {
-
-    status: number;
-    body: unknown;
-
-    constructor(
-        status: number,
-        body: unknown,
-        message: string
-    ) {
-        super(message);
-
-        this.name = "ApiError";
-        this.status = status;
-        this.body = body;
-    }
+interface ApiResponse<T> {
+  success: boolean;
+  message?: string;
+  count?: number;
+  data: T;
 }
 
+class ApiError extends Error {
+  status: number;
 
-// ฟังก์ชันกลางสำหรับส่ง Request และรับ JSON Response
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
 async function requestJson<T>(
-    path: string,
-    options: RequestInit = {}
+  path: string,
+  options: RequestInit = {}
 ): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
 
-    const response = await fetch(
-        `${API_BASE_URL}${path}`,
-        options
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new ApiError(
+      result.message || "Something went wrong",
+      response.status
     );
+  }
 
-    const text = await response.text();
-
-    // แปลงข้อความ Response เป็น JSON
-    let body: unknown = null;
-
-    if (text) {
-        try {
-            body = JSON.parse(text);
-        } catch {
-            body = text;
-        }
-    }
-
-    // ตรวจสอบว่า Request สำเร็จหรือไม่
-    if (!response.ok) {
-
-        const message =
-            typeof body === "object" &&
-            body !== null &&
-            "title" in body
-                ? String(body.title)
-                : `HTTP ${response.status}`;
-
-        throw new ApiError(
-            response.status,
-            body,
-            message
-        );
-    }
-
-    return body as T;
+  return result.data as T;
 }
 
-// GET: ดึงรายการคำสั่งซื้อทั้งหมด
-export const getOrders = (options?: {
-    signal?: AbortSignal;
-}) =>
-    requestJson<Order[]>("/api/orders", {
-        signal: options?.signal
-    });
+export async function getOrders(): Promise<Order[]> {
+  return requestJson<Order[]>("/api/orders");
+}
 
-// GET: ดึงคำสั่งซื้อจาก ID
-export const getOrderById = (id: string) =>
-    requestJson<Order>(
-        `/api/orders/${encodeURIComponent(id)}`
-    );
+export async function getOrderById(id: string): Promise<Order> {
+  return requestJson<Order>(`/api/orders/${id}`);
+}
 
-// POST: สร้างคำสั่งซื้อใหม่
-export const createOrder = (input: NewOrder) =>
-    requestJson<Order>("/api/orders", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(input)
-    });
+export async function createOrder(input: NewOrder): Promise<Order> {
+  return requestJson<Order>("/api/orders", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
 
-// PATCH: แก้ไขคำสั่งซื้อ
-export const updateOrder = (
-    id: string,
-    input: Partial<NewOrder>
-) =>
-    requestJson<Order>(
-        `/api/orders/${encodeURIComponent(id)}`,
-        {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(input)
-        }
-    );
+export async function updateOrder(
+  id: string,
+  input: Partial<Order>
+): Promise<Order> {
+  return requestJson<Order>(`/api/orders/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+}
 
-// DELETE: ลบคำสั่งซื้อ
-export const deleteOrder = (id: string) =>
-    requestJson<void>(
-        `/api/orders/${encodeURIComponent(id)}`,
-        {
-            method: "DELETE"
-        }
-    );
+export async function deleteOrder(id: string): Promise<void> {
+  await requestJson<null>(`/api/orders/${id}`, {
+    method: "DELETE",
+  });
+}
+
+export async function getOrderByNumber(
+  orderNumber: string
+): Promise<Order> {
+  return requestJson<Order>(
+    `/api/orders/number/${encodeURIComponent(orderNumber)}`
+  );
+}

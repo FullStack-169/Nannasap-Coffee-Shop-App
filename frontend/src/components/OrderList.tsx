@@ -1,7 +1,9 @@
+
 import { useState } from "react";
 
 import type { Order } from "../types/order";
 import { drinks } from "../data/drinks";
+import { updateOrder, deleteOrder } from "../services/orderApi";
 
 type OrderListProps = {
     orders: Order[];
@@ -22,20 +24,26 @@ function OrderList({ orders, setOrders }: OrderListProps) {
         "All" | "Pending" | "Preparing" | "Completed"
     >("All");
 
-    function handleStatusChange(
+    async function handleStatusChange(
         orderId: string,
         newStatus: Order["status"]
     ) {
-        setOrders((currentOrders) =>
-            currentOrders.map((order) =>
-                order.id === orderId
-                    ? { ...order, status: newStatus }
-                    : order
-            )
-        );
+        try {
+            const updatedOrder = await updateOrder(orderId, {
+                status: newStatus
+            });
+
+            setOrders((currentOrders) =>
+                currentOrders.map((order) =>
+                    order.id === orderId ? updatedOrder : order
+                )
+            );
+        } catch {
+            window.alert("ไม่สามารถเปลี่ยนสถานะคำสั่งซื้อได้ กรุณาลองอีกครั้ง");
+        }
     }
 
-    function handleDeleteOrder(orderId: string) {
+    async function handleDeleteOrder(orderId: string) {
         const confirmed = window.confirm(
             "คุณต้องการลบคำสั่งซื้อนี้ใช่หรือไม่?"
         );
@@ -44,11 +52,17 @@ function OrderList({ orders, setOrders }: OrderListProps) {
             return;
         }
 
-        setOrders((currentOrders) =>
-            currentOrders.filter(
-                (order) => order.id !== orderId
-            )
-        );
+        try {
+            await deleteOrder(orderId);
+
+            setOrders((currentOrders) =>
+                currentOrders.filter(
+                    (order) => order.id !== orderId
+                )
+            );
+        } catch {
+            window.alert("ไม่สามารถลบคำสั่งซื้อได้ กรุณาลองอีกครั้ง");
+        }
     }
 
     // ค้นหาข้อมูลเครื่องดื่มจาก drinks.ts ทั้งจาก id และ name
@@ -135,7 +149,7 @@ function OrderList({ orders, setOrders }: OrderListProps) {
                             >
                                 <div className="order-card-header">
                                     <span className="order-id">
-                                        {order.id}
+                                        {order.orderNumber}
                                     </span>
 
                                     <span

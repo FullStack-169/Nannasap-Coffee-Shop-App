@@ -28,13 +28,14 @@ export type OrderFormData = {
 
 // ข้อมูลคำสั่งซื้อที่บันทึกในระบบ
 export type Order = {
-    id: string;
-    customerName: string;
-    drinkId: string;
-    quantity: number;
-    note: string;
-    status: OrderStatus;
-    createdAt: string;
+  id: string;
+  orderNumber: string;
+  customerName: string;
+  drinkId: string;
+  quantity: number;
+  note: string;
+  status: OrderStatus;
+  createdAt: string;
 };
 
 // ข้อมูลสำหรับสร้างคำสั่งซื้อใหม่
